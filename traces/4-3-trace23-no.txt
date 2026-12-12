@@ -1,0 +1,356 @@
+=== Problème : tableau_23.txt | Méthode : NO ===
+
+--- Tableau initial (coûts) ---
+
+--- Proposition initiale (NO) ---
+
+--- Résolution par marche-pied avec potentiel ---
+
+========== Marche-pied : itération 1 ==========
+            C1     C2     C3     C4     C5     C6     C7     C8   PROV
+P1         100      .      .      .      .      .      .      .    100
+P2           0    100      .      .      .      .      .      .    100
+P3           .      0    100      .      .      .      .      .    100
+P4           .      .      0    100      .      .      .      .    100
+P5           .      .      .      0    100      .      .      .    100
+P6           .      .      .      .      0    100      .      .    100
+P7           .      .      .      .      .      0    100      .    100
+P8           .      .      .      .      .      .      0    100    100
+COM        100    100    100    100    100    100    100    100
+Coût total : 32100
+Nombre d'arêtes : 15 (n + m - 1 = 15)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=-4  E(P3)=54  E(P4)=94  E(P5)=50  E(P6)=53  E(P7)=7  E(P8)=12
+  E(C1)=-14  E(C2)=-37  E(C3)=51  E(C4)=41  E(C5)=35  E(C6)=-10  E(C7)=-39  E(C8)=-82
+Table des coûts potentiels :
+            C1     C2     C3     C4     C5     C6     C7     C8   PROV
+P1          14     37    -51    -41    -35     10     39     82    100
+P2          10     33    -55    -45    -39      6     35     78    100
+P3          68     91      3     13     19     64     93    136    100
+P4         108    131     43     53     59    104    133    176    100
+P5          64     87     -1      9     15     60     89    132    100
+P6          67     90      2     12     18     63     92    135    100
+P7          21     44    -44    -34    -28     17     46     89    100
+P8          26     49    -39    -29    -23     22     51     94    100
+COM        100    100    100    100    100    100    100    100
+Table des coûts marginaux :
+            C1     C2     C3     C4     C5     C6     C7     C8   PROV
+P1           0    -22     92     49    132     -3    -16    -35    100
+P2           0      0    129     93     47     31     51      5    100
+P3         -38      0      0     58     16    -41    -43   -117    100
+P4         -66    -90      0      0     19    -44   -110   -173    100
+P5         -43    -53     37      0      0     -5    -49    -70    100
+P6           2    -82     41     42      0      0    -67    -54    100
+P7          10    -35    103     53     92      0      0    -64    100
+P8          50    -29     56     85     83     37      0      0    100
+COM        100    100    100    100    100    100    100    100
+Arête améliorante : (P4,C8) de coût marginal -173
+Cycle détecté : (P7,C7) -> (P8,C7) -> (P8,C8) -> (P4,C8) -> (P4,C4) -> (P5,C4) -> (P5,C5) -> (P6,C5) -> (P6,C6) -> (P7,C6)
+Conditions sur le cycle :
+  (P4,C8) +  quantité actuelle : 0
+  (P4,C4) -  quantité actuelle : 100
+  (P5,C4) +  quantité actuelle : 0
+  (P5,C5) -  quantité actuelle : 100
+  (P6,C5) +  quantité actuelle : 0
+  (P6,C6) -  quantité actuelle : 100
+  (P7,C6) +  quantité actuelle : 0
+  (P7,C7) -  quantité actuelle : 100
+  (P8,C7) +  quantité actuelle : 0
+  (P8,C8) -  quantité actuelle : 100
+delta = 100
+Arête(s) supprimée(s) : (P4,C4), (P5,C5), (P6,C6), (P7,C7), (P8,C8)
+
+========== Marche-pied : itération 2 ==========
+            C1     C2     C3     C4     C5     C6     C7     C8   PROV
+P1         100      .      .      .      .      .      .      .    100
+P2           0    100      .      .      .      .      .      .    100
+P3           .      0    100      .      .      .      .      .    100
+P4           .      .      0      .      .      .      .    100    100
+P5           .      .      .    100      .      .      .      .    100
+P6           .      .      .      .    100      .      .      .    100
+P7           .      .      .      .      .    100      .      .    100
+P8           .      .      .      .      .      .    100      .    100
+COM        100    100    100    100    100    100    100    100
+Coût total : 14800
+Nombre d'arêtes : 11 (n + m - 1 = 15)
+La proposition est dégénérée : il manque 4 arête(s).
+La proposition est acyclique.
+La proposition n'est pas connexe. Sous-graphes connexes :
+  {P1, C1, P2, C2, P3, C3, P4, C8}
+  {P5, C4}
+  {P6, C5}
+  {P7, C6}
+  {P8, C7}
+Arête ajoutée : (P1,C6) de coût 7
+Arête ajoutée : (P1,C4) de coût 8
+Arête ajoutée : (P2,C5) de coût 8
+Arête ajoutée : (P8,C3) de coût 17
+Potentiels :
+  E(P1)=0  E(P2)=-4  E(P3)=54  E(P4)=94  E(P5)=1  E(P6)=6  E(P7)=10  E(P8)=68
+  E(C1)=-14  E(C2)=-37  E(C3)=51  E(C4)=-8  E(C5)=-12  E(C6)=-7  E(C7)=17  E(C8)=91
+Table des coûts potentiels :
+            C1     C2     C3     C4     C5     C6     C7     C8   PROV
+P1          14     37    -51      8     12      7    -17    -91    100
+P2          10     33    -55      4      8      3    -21    -95    100
+P3          68     91      3     62     66     61     37    -37    100
+P4         108    131     43    102    106    101     77      3    100
+P5          15     38    -50      9     13      8    -16    -90    100
+P6          20     43    -45     14     18     13    -11    -85    100
+P7          24     47    -41     18     22     17     -7    -81    100
+P8          82    105     17     76     80     75     51    -23    100
+COM        100    100    100    100    100    100    100    100
+Table des coûts marginaux :
+            C1     C2     C3     C4     C5     C6     C7     C8   PROV
+P1           0    -22     92      0     85      0     40    138    100
+P2           0      0    129     44      0     34    107    178    100
+P3         -38      0      0      9    -31    -38     13     56    100
+P4         -66    -90      0    -49    -28    -41    -54      0    100
+P5           6     -4     86      0      2     47     56    152    100
+P6          49    -35     88     40      0     50     36    166    100
+P7           7    -38    100      1     42      0     53    106    100
+P8          -6    -85      0    -20    -20    -16      0    117    100
+COM        100    100    100    100    100    100    100    100
+Arête améliorante : (P4,C2) de coût marginal -90
+Cycle détecté : (P4,C2) -> (P3,C2) -> (P3,C3) -> (P4,C3)
+Conditions sur le cycle :
+  (P4,C2) +  quantité actuelle : 0
+  (P3,C2) -  quantité actuelle : 0
+  (P3,C3) +  quantité actuelle : 100
+  (P4,C3) -  quantité actuelle : 0
+delta = 0
+Arête(s) supprimée(s) : (P3,C2), (P4,C3)
+
+========== Marche-pied : itération 3 ==========
+            C1     C2     C3     C4     C5     C6     C7     C8   PROV
+P1         100      .      .      0      .      0      .      .    100
+P2           0    100      .      .      0      .      .      .    100
+P3           .      .    100      .      .      .      .      .    100
+P4           .      0      .      .      .      .      .    100    100
+P5           .      .      .    100      .      .      .      .    100
+P6           .      .      .      .    100      .      .      .    100
+P7           .      .      .      .      .    100      .      .    100
+P8           .      .      0      .      .      .    100      .    100
+COM        100    100    100    100    100    100    100    100
+Coût total : 14800
+Nombre d'arêtes : 14 (n + m - 1 = 15)
+La proposition est dégénérée : il manque 1 arête(s).
+La proposition est acyclique.
+La proposition n'est pas connexe. Sous-graphes connexes :
+  {P1, C1, C4, C6, P2, P5, P7, C2, C5, P4, P6, C8}
+  {P3, C3, P8, C7}
+Arête ajoutée : (P3,C8) de coût 19
+Potentiels :
+  E(P1)=0  E(P2)=-4  E(P3)=20  E(P4)=4  E(P5)=1  E(P6)=6  E(P7)=10  E(P8)=34
+  E(C1)=-14  E(C2)=-37  E(C3)=17  E(C4)=-8  E(C5)=-12  E(C6)=-7  E(C7)=-17  E(C8)=1
+Table des coûts potentiels :
+            C1     C2     C3     C4     C5     C6     C7     C8   PROV
+P1          14     37    -17      8     12      7     17     -1    100
+P2          10     33    -21      4      8      3     13     -5    100
+P3          34     57      3     28     32     27     37     19    100
+P4          18     41    -13     12     16     11     21      3    100
+P5          15     38    -16      9     13      8     18      0    100
+P6          20     43    -11     14     18     13     23      5    100
+P7          24     47     -7     18     22     17     27      9    100
+P8          48     71     17     42     46     41     51     33    100
+COM        100    100    100    100    100    100    100    100
+Table des coûts marginaux :
+            C1     C2     C3     C4     C5     C6     C7     C8   PROV
+P1           0    -22     58      0     85      0      6     48    100
+P2           0      0     95     44      0     34     73     88    100
+P3          -4     34      0     43      3     -4     13      0    100
+P4          24      0     56     41     62     49      2      0    100
+P5           6     -4     52      0      2     47     22     62    100
+P6          49    -35     54     40      0     50      2     76    100
+P7           7    -38     66      1     42      0     19     16    100
+P8          28    -51      0     14     14     18      0     61    100
+COM        100    100    100    100    100    100    100    100
+Arête améliorante : (P8,C2) de coût marginal -51
+Cycle détecté : (P8,C3) -> (P8,C2) -> (P4,C2) -> (P4,C8) -> (P3,C8) -> (P3,C3)
+Conditions sur le cycle :
+  (P8,C2) +  quantité actuelle : 0
+  (P4,C2) -  quantité actuelle : 0
+  (P4,C8) +  quantité actuelle : 100
+  (P3,C8) -  quantité actuelle : 0
+  (P3,C3) +  quantité actuelle : 100
+  (P8,C3) -  quantité actuelle : 0
+delta = 0
+Arête(s) supprimée(s) : (P4,C2), (P3,C8), (P8,C3)
+
+========== Marche-pied : itération 4 ==========
+            C1     C2     C3     C4     C5     C6     C7     C8   PROV
+P1         100      .      .      0      .      0      .      .    100
+P2           0    100      .      .      0      .      .      .    100
+P3           .      .    100      .      .      .      .      .    100
+P4           .      .      .      .      .      .      .    100    100
+P5           .      .      .    100      .      .      .      .    100
+P6           .      .      .      .    100      .      .      .    100
+P7           .      .      .      .      .    100      .      .    100
+P8           .      0      .      .      .      .    100      .    100
+COM        100    100    100    100    100    100    100    100
+Coût total : 14800
+Nombre d'arêtes : 13 (n + m - 1 = 15)
+La proposition est dégénérée : il manque 2 arête(s).
+La proposition est acyclique.
+La proposition n'est pas connexe. Sous-graphes connexes :
+  {P1, C1, C4, C6, P2, P5, P7, C2, C5, P8, P6, C7}
+  {P3, C3}
+  {P4, C8}
+Arête ajoutée : (P8,C3) de coût 17
+Arête ajoutée : (P3,C8) de coût 19
+Potentiels :
+  E(P1)=0  E(P2)=-4  E(P3)=-31  E(P4)=-47  E(P5)=1  E(P6)=6  E(P7)=10  E(P8)=-17
+  E(C1)=-14  E(C2)=-37  E(C3)=-34  E(C4)=-8  E(C5)=-12  E(C6)=-7  E(C7)=-68  E(C8)=-50
+Table des coûts potentiels :
+            C1     C2     C3     C4     C5     C6     C7     C8   PROV
+P1          14     37     34      8     12      7     68     50    100
+P2          10     33     30      4      8      3     64     46    100
+P3         -17      6      3    -23    -19    -24     37     19    100
+P4         -33    -10    -13    -39    -35    -40     21      3    100
+P5          15     38     35      9     13      8     69     51    100
+P6          20     43     40     14     18     13     74     56    100
+P7          24     47     44     18     22     17     78     60    100
+P8          -3     20     17     -9     -5    -10     51     33    100
+COM        100    100    100    100    100    100    100    100
+Table des coûts marginaux :
+            C1     C2     C3     C4     C5     C6     C7     C8   PROV
+P1           0    -22      7      0     85      0    -45     -3    100
+P2           0      0     44     44      0     34     22     37    100
+P3          47     85      0     94     54     47     13      0    100
+P4          75     51     56     92    113    100      2      0    100
+P5           6     -4      1      0      2     47    -29     11    100
+P6          49    -35      3     40      0     50    -49     25    100
+P7           7    -38     15      1     42      0    -32    -35    100
+P8          79      0      0     65     65     69      0     61    100
+COM        100    100    100    100    100    100    100    100
+Arête améliorante : (P6,C7) de coût marginal -49
+Cycle détecté : (P6,C5) -> (P2,C5) -> (P2,C2) -> (P8,C2) -> (P8,C7) -> (P6,C7)
+Conditions sur le cycle :
+  (P6,C7) +  quantité actuelle : 0
+  (P6,C5) -  quantité actuelle : 100
+  (P2,C5) +  quantité actuelle : 0
+  (P2,C2) -  quantité actuelle : 100
+  (P8,C2) +  quantité actuelle : 0
+  (P8,C7) -  quantité actuelle : 100
+delta = 100
+Arête(s) supprimée(s) : (P6,C5), (P2,C2), (P8,C7)
+
+========== Marche-pied : itération 5 ==========
+            C1     C2     C3     C4     C5     C6     C7     C8   PROV
+P1         100      .      .      0      .      0      .      .    100
+P2           0      .      .      .    100      .      .      .    100
+P3           .      .    100      .      .      .      .      0    100
+P4           .      .      .      .      .      .      .    100    100
+P5           .      .      .    100      .      .      .      .    100
+P6           .      .      .      .      .      .    100      .    100
+P7           .      .      .      .      .    100      .      .    100
+P8           .    100      0      .      .      .      .      .    100
+COM        100    100    100    100    100    100    100    100
+Coût total : 9900
+Nombre d'arêtes : 13 (n + m - 1 = 15)
+La proposition est dégénérée : il manque 2 arête(s).
+La proposition est acyclique.
+La proposition n'est pas connexe. Sous-graphes connexes :
+  {P1, C1, C4, C6, P2, P5, P7, C5}
+  {P3, C3, C8, P8, P4, C2}
+  {P6, C7}
+Arête ajoutée : (P6,C2) de coût 8
+Arête ajoutée : (P7,C2) de coût 9
+Potentiels :
+  E(P1)=0  E(P2)=-4  E(P3)=7  E(P4)=-9  E(P5)=1  E(P6)=9  E(P7)=10  E(P8)=21
+  E(C1)=-14  E(C2)=1  E(C3)=4  E(C4)=-8  E(C5)=-12  E(C6)=-7  E(C7)=-16  E(C8)=-12
+Table des coûts potentiels :
+            C1     C2     C3     C4     C5     C6     C7     C8   PROV
+P1          14     -1     -4      8     12      7     16     12    100
+P2          10     -5     -8      4      8      3     12      8    100
+P3          21      6      3     15     19     14     23     19    100
+P4           5    -10    -13     -1      3     -2      7      3    100
+P5          15      0     -3      9     13      8     17     13    100
+P6          23      8      5     17     21     16     25     21    100
+P7          24      9      6     18     22     17     26     22    100
+P8          35     20     17     29     33     28     37     33    100
+COM        100    100    100    100    100    100    100    100
+Table des coûts marginaux :
+            C1     C2     C3     C4     C5     C6     C7     C8   PROV
+P1           0     16     45      0     85      0      7     35    100
+P2           0     38     82     44      0     34     74     75    100
+P3           9     85      0     56     16      9     27      0    100
+P4          37     51     56     54     75     62     16      0    100
+P5           6     34     39      0      2     47     23     49    100
+P6          46      0     38     37     -3     47      0     60    100
+P7           7      0     53      1     42      0     20      3    100
+P8          41      0      0     27     27     31     14     61    100
+COM        100    100    100    100    100    100    100    100
+Arête améliorante : (P6,C5) de coût marginal -3
+Cycle détecté : (P7,C2) -> (P7,C6) -> (P1,C6) -> (P1,C1) -> (P2,C1) -> (P2,C5) -> (P6,C5) -> (P6,C2)
+Conditions sur le cycle :
+  (P6,C5) +  quantité actuelle : 0
+  (P6,C2) -  quantité actuelle : 0
+  (P7,C2) +  quantité actuelle : 0
+  (P7,C6) -  quantité actuelle : 100
+  (P1,C6) +  quantité actuelle : 0
+  (P1,C1) -  quantité actuelle : 100
+  (P2,C1) +  quantité actuelle : 0
+  (P2,C5) -  quantité actuelle : 100
+delta = 0
+Arête(s) supprimée(s) : (P6,C2)
+
+========== Marche-pied : itération 6 ==========
+            C1     C2     C3     C4     C5     C6     C7     C8   PROV
+P1         100      .      .      0      .      0      .      .    100
+P2           0      .      .      .    100      .      .      .    100
+P3           .      .    100      .      .      .      .      0    100
+P4           .      .      .      .      .      .      .    100    100
+P5           .      .      .    100      .      .      .      .    100
+P6           .      .      .      .      0      .    100      .    100
+P7           .      0      .      .      .    100      .      .    100
+P8           .    100      0      .      .      .      .      .    100
+COM        100    100    100    100    100    100    100    100
+Coût total : 9900
+Nombre d'arêtes : 15 (n + m - 1 = 15)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=-4  E(P3)=7  E(P4)=-9  E(P5)=1  E(P6)=6  E(P7)=10  E(P8)=21
+  E(C1)=-14  E(C2)=1  E(C3)=4  E(C4)=-8  E(C5)=-12  E(C6)=-7  E(C7)=-19  E(C8)=-12
+Table des coûts potentiels :
+            C1     C2     C3     C4     C5     C6     C7     C8   PROV
+P1          14     -1     -4      8     12      7     19     12    100
+P2          10     -5     -8      4      8      3     15      8    100
+P3          21      6      3     15     19     14     26     19    100
+P4           5    -10    -13     -1      3     -2     10      3    100
+P5          15      0     -3      9     13      8     20     13    100
+P6          20      5      2     14     18     13     25     18    100
+P7          24      9      6     18     22     17     29     22    100
+P8          35     20     17     29     33     28     40     33    100
+COM        100    100    100    100    100    100    100    100
+Table des coûts marginaux :
+            C1     C2     C3     C4     C5     C6     C7     C8   PROV
+P1           0     16     45      0     85      0      4     35    100
+P2           0     38     82     44      0     34     71     75    100
+P3           9     85      0     56     16      9     24      0    100
+P4          37     51     56     54     75     62     13      0    100
+P5           6     34     39      0      2     47     20     49    100
+P6          49      3     41     40      0     50      0     63    100
+P7           7      0     53      1     42      0     17      3    100
+P8          41      0      0     27     27     31     11     61    100
+COM        100    100    100    100    100    100    100    100
+Tous les coûts marginaux sont positifs ou nuls : la proposition est optimale.
+
+========== Proposition optimale ==========
+            C1     C2     C3     C4     C5     C6     C7     C8   PROV
+P1         100      .      .      0      .      0      .      .    100
+P2           0      .      .      .    100      .      .      .    100
+P3           .      .    100      .      .      .      .      0    100
+P4           .      .      .      .      .      .      .    100    100
+P5           .      .      .    100      .      .      .      .    100
+P6           .      .      .      .      0      .    100      .    100
+P7           .      0      .      .      .    100      .      .    100
+P8           .    100      0      .      .      .      .      .    100
+COM        100    100    100    100    100    100    100    100
+Coût optimal : 9900
+
+--- Solution optimale ---

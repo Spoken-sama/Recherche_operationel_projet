@@ -1,0 +1,41 @@
+=== Problème : tableau_2.txt | Méthode : NO ===
+
+--- Tableau initial (coûts) ---
+
+--- Proposition initiale (NO) ---
+
+--- Résolution par marche-pied avec potentiel ---
+
+========== Marche-pied : itération 1 ==========
+            C1     C2   PROV
+P1         100      .    100
+P2           0    100    100
+COM        100    100
+Coût total : 2000
+Nombre d'arêtes : 3 (n + m - 1 = 3)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=20
+  E(C1)=-10  E(C2)=10
+Table des coûts potentiels :
+            C1     C2   PROV
+P1          10    -10    100
+P2          30     10    100
+COM        100    100
+Table des coûts marginaux :
+            C1     C2   PROV
+P1           0     30    100
+P2           0      0    100
+COM        100    100
+Tous les coûts marginaux sont positifs ou nuls : la proposition est optimale.
+
+========== Proposition optimale ==========
+            C1     C2   PROV
+P1         100      .    100
+P2           0    100    100
+COM        100    100
+Coût optimal : 2000
+
+--- Solution optimale ---

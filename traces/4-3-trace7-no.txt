@@ -1,0 +1,91 @@
+=== Problème : tableau_7.txt | Méthode : NO ===
+
+--- Tableau initial (coûts) ---
+
+--- Proposition initiale (NO) ---
+
+--- Résolution par marche-pied avec potentiel ---
+
+========== Marche-pied : itération 1 ==========
+            C1     C2   PROV
+P1         100      .    100
+P2         200      .    200
+P3           0    100    100
+P4           .    200    200
+COM        300    300
+Coût total : 18000
+Nombre d'arêtes : 5 (n + m - 1 = 5)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=-40  E(P3)=0  E(P4)=-5
+  E(C1)=-50  E(C2)=-40
+Table des coûts potentiels :
+            C1     C2   PROV
+P1          50     40    100
+P2          10      0    200
+P3          50     40    100
+P4          45     35    200
+COM        300    300
+Table des coûts marginaux :
+            C1     C2   PROV
+P1           0    -20    100
+P2           0     50    200
+P3           0      0    100
+P4           0      0    200
+COM        300    300
+Arête améliorante : (P1,C2) de coût marginal -20
+Cycle détecté : (P1,C2) -> (P1,C1) -> (P3,C1) -> (P3,C2)
+Conditions sur le cycle :
+  (P1,C2) +  quantité actuelle : 0
+  (P1,C1) -  quantité actuelle : 100
+  (P3,C1) +  quantité actuelle : 0
+  (P3,C2) -  quantité actuelle : 100
+delta = 100
+Arête(s) supprimée(s) : (P1,C1), (P3,C2)
+
+========== Marche-pied : itération 2 ==========
+            C1     C2   PROV
+P1           .    100    100
+P2         200      .    200
+P3         100      .    100
+P4           .    200    200
+COM        300    300
+Coût total : 16000
+Nombre d'arêtes : 4 (n + m - 1 = 5)
+La proposition est dégénérée : il manque 1 arête(s).
+La proposition est acyclique.
+La proposition n'est pas connexe. Sous-graphes connexes :
+  {P1, C2, P4}
+  {P2, C1, P3}
+Arête ajoutée : (P3,C2) de coût 40
+Potentiels :
+  E(P1)=0  E(P2)=-20  E(P3)=20  E(P4)=15
+  E(C1)=-30  E(C2)=-20
+Table des coûts potentiels :
+            C1     C2   PROV
+P1          30     20    100
+P2          10      0    200
+P3          50     40    100
+P4          45     35    200
+COM        300    300
+Table des coûts marginaux :
+            C1     C2   PROV
+P1          20      0    100
+P2           0     50    200
+P3           0      0    100
+P4           0      0    200
+COM        300    300
+Tous les coûts marginaux sont positifs ou nuls : la proposition est optimale.
+
+========== Proposition optimale ==========
+            C1     C2   PROV
+P1           .    100    100
+P2         200      .    200
+P3         100      0    100
+P4           .    200    200
+COM        300    300
+Coût optimal : 16000
+
+--- Solution optimale ---

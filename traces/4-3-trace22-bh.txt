@@ -1,0 +1,493 @@
+=== Problème : tableau_22.txt | Méthode : BH ===
+
+--- Tableau initial (coûts) ---
+
+--- Proposition initiale (BH) ---
+--- Balas-Hammer : étape 1 ---
+Pénalité maximale 35 sur : P7
+Arête choisie : (P7,C2) de coût 13 -> on y met 130
+            C1     C2     C3     C4     C5     C6   PROV
+P1           .      .      .      .      .      .     90
+P2           .      .      .      .      .      .     90
+P3           .      .      .      .      .      .    120
+P4           .      .      .      .      .      .    150
+P5           .      .      .      .      .      .     30
+P6           .      .      .      .      .      .     40
+P7           .    130      .      .      .      .    130
+P8           .      .      .      .      .      .    150
+P9           .      .      .      .      .      .     60
+P10          .      .      .      .      .      .     70
+COM        150    160    170    160    130    160
+
+--- Balas-Hammer : étape 2 ---
+Pénalité maximale 28 sur : P8
+Arête choisie : (P8,C2) de coût 15 -> on y met 30
+            C1     C2     C3     C4     C5     C6   PROV
+P1           .      .      .      .      .      .     90
+P2           .      .      .      .      .      .     90
+P3           .      .      .      .      .      .    120
+P4           .      .      .      .      .      .    150
+P5           .      .      .      .      .      .     30
+P6           .      .      .      .      .      .     40
+P7           .    130      .      .      .      .    130
+P8           .     30      .      .      .      .    150
+P9           .      .      .      .      .      .     60
+P10          .      .      .      .      .      .     70
+COM        150    160    170    160    130    160
+
+--- Balas-Hammer : étape 3 ---
+Pénalité maximale 22 sur : P1
+Arête choisie : (P1,C5) de coût 11 -> on y met 90
+            C1     C2     C3     C4     C5     C6   PROV
+P1           .      .      .      .     90      .     90
+P2           .      .      .      .      .      .     90
+P3           .      .      .      .      .      .    120
+P4           .      .      .      .      .      .    150
+P5           .      .      .      .      .      .     30
+P6           .      .      .      .      .      .     40
+P7           .    130      .      .      .      .    130
+P8           .     30      .      .      .      .    150
+P9           .      .      .      .      .      .     60
+P10          .      .      .      .      .      .     70
+COM        150    160    170    160    130    160
+
+--- Balas-Hammer : étape 4 ---
+Pénalité maximale 18 sur : P3, C3
+Arête choisie : (P3,C3) de coût 18 -> on y met 120
+            C1     C2     C3     C4     C5     C6   PROV
+P1           .      .      .      .     90      .     90
+P2           .      .      .      .      .      .     90
+P3           .      .    120      .      .      .    120
+P4           .      .      .      .      .      .    150
+P5           .      .      .      .      .      .     30
+P6           .      .      .      .      .      .     40
+P7           .    130      .      .      .      .    130
+P8           .     30      .      .      .      .    150
+P9           .      .      .      .      .      .     60
+P10          .      .      .      .      .      .     70
+COM        150    160    170    160    130    160
+
+--- Balas-Hammer : étape 5 ---
+Pénalité maximale 19 sur : C5
+Arête choisie : (P2,C5) de coût 20 -> on y met 40
+            C1     C2     C3     C4     C5     C6   PROV
+P1           .      .      .      .     90      .     90
+P2           .      .      .      .     40      .     90
+P3           .      .    120      .      .      .    120
+P4           .      .      .      .      .      .    150
+P5           .      .      .      .      .      .     30
+P6           .      .      .      .      .      .     40
+P7           .    130      .      .      .      .    130
+P8           .     30      .      .      .      .    150
+P9           .      .      .      .      .      .     60
+P10          .      .      .      .      .      .     70
+COM        150    160    170    160    130    160
+
+--- Balas-Hammer : étape 6 ---
+Pénalité maximale 51 sur : P4
+Arête choisie : (P4,C4) de coût 24 -> on y met 150
+            C1     C2     C3     C4     C5     C6   PROV
+P1           .      .      .      .     90      .     90
+P2           .      .      .      .     40      .     90
+P3           .      .    120      .      .      .    120
+P4           .      .      .    150      .      .    150
+P5           .      .      .      .      .      .     30
+P6           .      .      .      .      .      .     40
+P7           .    130      .      .      .      .    130
+P8           .     30      .      .      .      .    150
+P9           .      .      .      .      .      .     60
+P10          .      .      .      .      .      .     70
+COM        150    160    170    160    130    160
+
+--- Balas-Hammer : étape 7 ---
+Pénalité maximale 38 sur : P2
+Arête choisie : (P2,C1) de coût 15 -> on y met 50
+            C1     C2     C3     C4     C5     C6   PROV
+P1           .      .      .      .     90      .     90
+P2          50      .      .      .     40      .     90
+P3           .      .    120      .      .      .    120
+P4           .      .      .    150      .      .    150
+P5           .      .      .      .      .      .     30
+P6           .      .      .      .      .      .     40
+P7           .    130      .      .      .      .    130
+P8           .     30      .      .      .      .    150
+P9           .      .      .      .      .      .     60
+P10          .      .      .      .      .      .     70
+COM        150    160    170    160    130    160
+
+--- Balas-Hammer : étape 8 ---
+Pénalité maximale 16 sur : P5
+Arête choisie : (P5,C4) de coût 20 -> on y met 10
+            C1     C2     C3     C4     C5     C6   PROV
+P1           .      .      .      .     90      .     90
+P2          50      .      .      .     40      .     90
+P3           .      .    120      .      .      .    120
+P4           .      .      .    150      .      .    150
+P5           .      .      .     10      .      .     30
+P6           .      .      .      .      .      .     40
+P7           .    130      .      .      .      .    130
+P8           .     30      .      .      .      .    150
+P9           .      .      .      .      .      .     60
+P10          .      .      .      .      .      .     70
+COM        150    160    170    160    130    160
+
+--- Balas-Hammer : étape 9 ---
+Pénalité maximale 53 sur : P9
+Arête choisie : (P9,C1) de coût 29 -> on y met 60
+            C1     C2     C3     C4     C5     C6   PROV
+P1           .      .      .      .     90      .     90
+P2          50      .      .      .     40      .     90
+P3           .      .    120      .      .      .    120
+P4           .      .      .    150      .      .    150
+P5           .      .      .     10      .      .     30
+P6           .      .      .      .      .      .     40
+P7           .    130      .      .      .      .    130
+P8           .     30      .      .      .      .    150
+P9          60      .      .      .      .      .     60
+P10          .      .      .      .      .      .     70
+COM        150    160    170    160    130    160
+
+--- Balas-Hammer : étape 10 ---
+Pénalité maximale 11 sur : P5, C6
+Arête choisie : (P5,C3) de coût 36 -> on y met 20
+            C1     C2     C3     C4     C5     C6   PROV
+P1           .      .      .      .     90      .     90
+P2          50      .      .      .     40      .     90
+P3           .      .    120      .      .      .    120
+P4           .      .      .    150      .      .    150
+P5           .      .     20     10      .      .     30
+P6           .      .      .      .      .      .     40
+P7           .    130      .      .      .      .    130
+P8           .     30      .      .      .      .    150
+P9          60      .      .      .      .      .     60
+P10          .      .      .      .      .      .     70
+COM        150    160    170    160    130    160
+
+--- Balas-Hammer : étape 11 ---
+Pénalité maximale 9 sur : P6, C3, C6
+Arête choisie : (P6,C3) de coût 42 -> on y met 30
+            C1     C2     C3     C4     C5     C6   PROV
+P1           .      .      .      .     90      .     90
+P2          50      .      .      .     40      .     90
+P3           .      .    120      .      .      .    120
+P4           .      .      .    150      .      .    150
+P5           .      .     20     10      .      .     30
+P6           .      .     30      .      .      .     40
+P7           .    130      .      .      .      .    130
+P8           .     30      .      .      .      .    150
+P9          60      .      .      .      .      .     60
+P10          .      .      .      .      .      .     70
+COM        150    160    170    160    130    160
+
+--- Balas-Hammer : étape 12 ---
+Pénalité maximale 43 sur : P8
+Arête choisie : (P8,C1) de coût 43 -> on y met 40
+            C1     C2     C3     C4     C5     C6   PROV
+P1           .      .      .      .     90      .     90
+P2          50      .      .      .     40      .     90
+P3           .      .    120      .      .      .    120
+P4           .      .      .    150      .      .    150
+P5           .      .     20     10      .      .     30
+P6           .      .     30      .      .      .     40
+P7           .    130      .      .      .      .    130
+P8          40     30      .      .      .      .    150
+P9          60      .      .      .      .      .     60
+P10          .      .      .      .      .      .     70
+COM        150    160    170    160    130    160
+
+--- Balas-Hammer : étape 13 ---
+Pénalité maximale 92 sur : P6
+Arête choisie : (P6,C6) de coût 92 -> on y met 10
+            C1     C2     C3     C4     C5     C6   PROV
+P1           .      .      .      .     90      .     90
+P2          50      .      .      .     40      .     90
+P3           .      .    120      .      .      .    120
+P4           .      .      .    150      .      .    150
+P5           .      .     20     10      .      .     30
+P6           .      .     30      .      .     10     40
+P7           .    130      .      .      .      .    130
+P8          40     30      .      .      .      .    150
+P9          60      .      .      .      .      .     60
+P10          .      .      .      .      .      .     70
+COM        150    160    170    160    130    160
+
+--- Balas-Hammer : étape 14 ---
+Pénalité maximale 86 sur : P8
+Arête choisie : (P8,C6) de coût 86 -> on y met 80
+            C1     C2     C3     C4     C5     C6   PROV
+P1           .      .      .      .     90      .     90
+P2          50      .      .      .     40      .     90
+P3           .      .    120      .      .      .    120
+P4           .      .      .    150      .      .    150
+P5           .      .     20     10      .      .     30
+P6           .      .     30      .      .     10     40
+P7           .    130      .      .      .      .    130
+P8          40     30      .      .      .     80    150
+P9          60      .      .      .      .      .     60
+P10          .      .      .      .      .      .     70
+COM        150    160    170    160    130    160
+
+--- Balas-Hammer : dernière case ---
+Arête restante : (P10,C6) de coût 77 -> on y met 70
+            C1     C2     C3     C4     C5     C6   PROV
+P1           .      .      .      .     90      .     90
+P2          50      .      .      .     40      .     90
+P3           .      .    120      .      .      .    120
+P4           .      .      .    150      .      .    150
+P5           .      .     20     10      .      .     30
+P6           .      .     30      .      .     10     40
+P7           .    130      .      .      .      .    130
+P8          40     30      .      .      .     80    150
+P9          60      .      .      .      .      .     60
+P10          .      .      .      .      .     70     70
+COM        150    160    170    160    130    160
+
+
+--- Résolution par marche-pied avec potentiel ---
+
+========== Marche-pied : itération 1 ==========
+            C1     C2     C3     C4     C5     C6   PROV
+P1           .      .      .      .     90      .     90
+P2          50      .      .      .     40      .     90
+P3           .      .    120      .      .      .    120
+P4           .      .      .    150      .      .    150
+P5           .      .     20     10      .      .     30
+P6           .      .     30      .      .     10     40
+P7           .    130      .      .      .      .    130
+P8          40     30      .      .      .     80    150
+P9          60      .      .      .      .      .     60
+P10          .      .      .      .      .     70     70
+COM        150    160    170    160    130    160
+Coût total : 29270
+Nombre d'arêtes : 15 (n + m - 1 = 15)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=9  E(P3)=19  E(P4)=41  E(P5)=37  E(P6)=43  E(P7)=35  E(P8)=37  E(P9)=23  E(P10)=28
+  E(C1)=-6  E(C2)=22  E(C3)=1  E(C4)=17  E(C5)=-11  E(C6)=-49
+Table des coûts potentiels :
+            C1     C2     C3     C4     C5     C6   PROV
+P1           6    -22     -1    -17     11     49     90
+P2          15    -13      8     -8     20     58     90
+P3          25     -3     18      2     30     68    120
+P4          47     19     40     24     52     90    150
+P5          43     15     36     20     48     86     30
+P6          49     21     42     26     54     92     40
+P7          41     13     34     18     46     84    130
+P8          43     15     36     20     48     86    150
+P9          29      1     22      6     34     72     60
+P10         34      6     27     11     39     77     70
+COM        150    160    170    160    130    160
+Table des coûts marginaux :
+            C1     C2     C3     C4     C5     C6   PROV
+P1          85     50     56     50      0     28     90
+P2           0     48     46     61      0     40     90
+P3          52     99      0     73      6    -10    120
+P4          46     15     35      0    -13      7    150
+P5           4     41      0      0      0    -20     30
+P6           2     58      0     39     25      0     40
+P7           7      0     40     39     42    -33    130
+P8           0      0     15     47     31      0    150
+P9           0     62     60     27      7     13     60
+P10         28     49     43     44     59      0     70
+COM        150    160    170    160    130    160
+Arête améliorante : (P7,C6) de coût marginal -33
+Cycle détecté : (P8,C6) -> (P8,C2) -> (P7,C2) -> (P7,C6)
+Conditions sur le cycle :
+  (P7,C6) +  quantité actuelle : 0
+  (P8,C6) -  quantité actuelle : 80
+  (P8,C2) +  quantité actuelle : 30
+  (P7,C2) -  quantité actuelle : 130
+delta = 80
+Arête(s) supprimée(s) : (P8,C6)
+
+========== Marche-pied : itération 2 ==========
+            C1     C2     C3     C4     C5     C6   PROV
+P1           .      .      .      .     90      .     90
+P2          50      .      .      .     40      .     90
+P3           .      .    120      .      .      .    120
+P4           .      .      .    150      .      .    150
+P5           .      .     20     10      .      .     30
+P6           .      .     30      .      .     10     40
+P7           .     50      .      .      .     80    130
+P8          40    110      .      .      .      .    150
+P9          60      .      .      .      .      .     60
+P10          .      .      .      .      .     70     70
+COM        150    160    170    160    130    160
+Coût total : 26630
+Nombre d'arêtes : 15 (n + m - 1 = 15)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=9  E(P3)=52  E(P4)=74  E(P5)=70  E(P6)=76  E(P7)=35  E(P8)=37  E(P9)=23  E(P10)=61
+  E(C1)=-6  E(C2)=22  E(C3)=34  E(C4)=50  E(C5)=-11  E(C6)=-16
+Table des coûts potentiels :
+            C1     C2     C3     C4     C5     C6   PROV
+P1           6    -22    -34    -50     11     16     90
+P2          15    -13    -25    -41     20     25     90
+P3          58     30     18      2     63     68    120
+P4          80     52     40     24     85     90    150
+P5          76     48     36     20     81     86     30
+P6          82     54     42     26     87     92     40
+P7          41     13      1    -15     46     51    130
+P8          43     15      3    -13     48     53    150
+P9          29      1    -11    -27     34     39     60
+P10         67     39     27     11     72     77     70
+COM        150    160    170    160    130    160
+Table des coûts marginaux :
+            C1     C2     C3     C4     C5     C6   PROV
+P1          85     50     89     83      0     61     90
+P2           0     48     79     94      0     73     90
+P3          19     66      0     73    -27    -10    120
+P4          13    -18     35      0    -46      7    150
+P5         -29      8      0      0    -33    -20     30
+P6         -31     25      0     39     -8      0     40
+P7           7      0     73     72     42      0    130
+P8           0      0     48     80     31     33    150
+P9           0     62     93     60      7     46     60
+P10         -5     16     43     44     26      0     70
+COM        150    160    170    160    130    160
+Arête améliorante : (P4,C5) de coût marginal -46
+Cycle détecté : (P6,C3) -> (P5,C3) -> (P5,C4) -> (P4,C4) -> (P4,C5) -> (P2,C5) -> (P2,C1) -> (P8,C1) -> (P8,C2) -> (P7,C2) -> (P7,C6) -> (P6,C6)
+Conditions sur le cycle :
+  (P4,C5) +  quantité actuelle : 0
+  (P2,C5) -  quantité actuelle : 40
+  (P2,C1) +  quantité actuelle : 50
+  (P8,C1) -  quantité actuelle : 40
+  (P8,C2) +  quantité actuelle : 110
+  (P7,C2) -  quantité actuelle : 50
+  (P7,C6) +  quantité actuelle : 80
+  (P6,C6) -  quantité actuelle : 10
+  (P6,C3) +  quantité actuelle : 30
+  (P5,C3) -  quantité actuelle : 20
+  (P5,C4) +  quantité actuelle : 10
+  (P4,C4) -  quantité actuelle : 150
+delta = 10
+Arête(s) supprimée(s) : (P6,C6)
+
+========== Marche-pied : itération 3 ==========
+            C1     C2     C3     C4     C5     C6   PROV
+P1           .      .      .      .     90      .     90
+P2          60      .      .      .     30      .     90
+P3           .      .    120      .      .      .    120
+P4           .      .      .    140     10      .    150
+P5           .      .     10     20      .      .     30
+P6           .      .     40      .      .      .     40
+P7           .     40      .      .      .     90    130
+P8          30    120      .      .      .      .    150
+P9          60      .      .      .      .      .     60
+P10          .      .      .      .      .     70     70
+COM        150    160    170    160    130    160
+Coût total : 26170
+Nombre d'arêtes : 15 (n + m - 1 = 15)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=9  E(P3)=6  E(P4)=28  E(P5)=24  E(P6)=30  E(P7)=35  E(P8)=37  E(P9)=23  E(P10)=61
+  E(C1)=-6  E(C2)=22  E(C3)=-12  E(C4)=4  E(C5)=-11  E(C6)=-16
+Table des coûts potentiels :
+            C1     C2     C3     C4     C5     C6   PROV
+P1           6    -22     12     -4     11     16     90
+P2          15    -13     21      5     20     25     90
+P3          12    -16     18      2     17     22    120
+P4          34      6     40     24     39     44    150
+P5          30      2     36     20     35     40     30
+P6          36      8     42     26     41     46     40
+P7          41     13     47     31     46     51    130
+P8          43     15     49     33     48     53    150
+P9          29      1     35     19     34     39     60
+P10         67     39     73     57     72     77     70
+COM        150    160    170    160    130    160
+Table des coûts marginaux :
+            C1     C2     C3     C4     C5     C6   PROV
+P1          85     50     43     37      0     61     90
+P2           0     48     33     48      0     73     90
+P3          65    112      0     73     19     36    120
+P4          59     28     35      0      0     53    150
+P5          17     54      0      0     13     26     30
+P6          15     71      0     39     38     46     40
+P7           7      0     27     26     42      0    130
+P8           0      0      2     34     31     33    150
+P9           0     62     47     14      7     46     60
+P10         -5     16     -3     -2     26      0     70
+COM        150    160    170    160    130    160
+Arête améliorante : (P10,C1) de coût marginal -5
+Cycle détecté : (P10,C6) -> (P10,C1) -> (P8,C1) -> (P8,C2) -> (P7,C2) -> (P7,C6)
+Conditions sur le cycle :
+  (P10,C1) +  quantité actuelle : 0
+  (P8,C1) -  quantité actuelle : 30
+  (P8,C2) +  quantité actuelle : 120
+  (P7,C2) -  quantité actuelle : 40
+  (P7,C6) +  quantité actuelle : 90
+  (P10,C6) -  quantité actuelle : 70
+delta = 30
+Arête(s) supprimée(s) : (P8,C1)
+
+========== Marche-pied : itération 4 ==========
+            C1     C2     C3     C4     C5     C6   PROV
+P1           .      .      .      .     90      .     90
+P2          60      .      .      .     30      .     90
+P3           .      .    120      .      .      .    120
+P4           .      .      .    140     10      .    150
+P5           .      .     10     20      .      .     30
+P6           .      .     40      .      .      .     40
+P7           .     10      .      .      .    120    130
+P8           .    150      .      .      .      .    150
+P9          60      .      .      .      .      .     60
+P10         30      .      .      .      .     40     70
+COM        150    160    170    160    130    160
+Coût total : 26020
+Nombre d'arêtes : 15 (n + m - 1 = 15)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=9  E(P3)=6  E(P4)=28  E(P5)=24  E(P6)=30  E(P7)=30  E(P8)=32  E(P9)=23  E(P10)=56
+  E(C1)=-6  E(C2)=17  E(C3)=-12  E(C4)=4  E(C5)=-11  E(C6)=-21
+Table des coûts potentiels :
+            C1     C2     C3     C4     C5     C6   PROV
+P1           6    -17     12     -4     11     21     90
+P2          15     -8     21      5     20     30     90
+P3          12    -11     18      2     17     27    120
+P4          34     11     40     24     39     49    150
+P5          30      7     36     20     35     45     30
+P6          36     13     42     26     41     51     40
+P7          36     13     42     26     41     51    130
+P8          38     15     44     28     43     53    150
+P9          29      6     35     19     34     44     60
+P10         62     39     68     52     67     77     70
+COM        150    160    170    160    130    160
+Table des coûts marginaux :
+            C1     C2     C3     C4     C5     C6   PROV
+P1          85     45     43     37      0     56     90
+P2           0     43     33     48      0     68     90
+P3          65    107      0     73     19     31    120
+P4          59     23     35      0      0     48    150
+P5          17     49      0      0     13     21     30
+P6          15     66      0     39     38     41     40
+P7          12      0     32     31     47      0    130
+P8           5      0      7     39     36     33    150
+P9           0     57     47     14      7     41     60
+P10          0     16      2      3     31      0     70
+COM        150    160    170    160    130    160
+Tous les coûts marginaux sont positifs ou nuls : la proposition est optimale.
+
+========== Proposition optimale ==========
+            C1     C2     C3     C4     C5     C6   PROV
+P1           .      .      .      .     90      .     90
+P2          60      .      .      .     30      .     90
+P3           .      .    120      .      .      .    120
+P4           .      .      .    140     10      .    150
+P5           .      .     10     20      .      .     30
+P6           .      .     40      .      .      .     40
+P7           .     10      .      .      .    120    130
+P8           .    150      .      .      .      .    150
+P9          60      .      .      .      .      .     60
+P10         30      .      .      .      .     40     70
+COM        150    160    170    160    130    160
+Coût optimal : 26020
+
+--- Solution optimale ---

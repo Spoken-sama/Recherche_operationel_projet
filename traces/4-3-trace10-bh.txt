@@ -1,0 +1,148 @@
+=== Problème : tableau_10.txt | Méthode : BH ===
+
+--- Tableau initial (coûts) ---
+
+--- Proposition initiale (BH) ---
+--- Balas-Hammer : étape 1 ---
+Pénalité maximale 49 sur : C1
+Arête choisie : (P2,C1) de coût 1 -> on y met 500
+            C1     C2     C3     C4     C5     C6     C7   PROV
+P1           .      .      .      .      .      .      .    500
+P2         500      .      .      .      .      .      .    500
+P3           .      .      .      .      .      .      .   2500
+COM        500    500    500    500    500    500    500
+
+--- Balas-Hammer : étape 2 ---
+Pénalité maximale 20 sur : C2
+Arête choisie : (P1,C2) de coût 20 -> on y met 500
+            C1     C2     C3     C4     C5     C6     C7   PROV
+P1           .    500      .      .      .      .      .    500
+P2         500      .      .      .      .      .      .    500
+P3           .      .      .      .      .      .      .   2500
+COM        500    500    500    500    500    500    500
+
+--- Balas-Hammer : étape 3 ---
+Pénalité maximale 30 sur : C3
+Arête choisie : (P3,C3) de coût 30 -> on y met 500
+            C1     C2     C3     C4     C5     C6     C7   PROV
+P1           .    500      .      .      .      .      .    500
+P2         500      .      .      .      .      .      .    500
+P3           .      .    500      .      .      .      .   2500
+COM        500    500    500    500    500    500    500
+
+--- Balas-Hammer : étape 4 ---
+Pénalité maximale 26 sur : C6
+Arête choisie : (P3,C6) de coût 26 -> on y met 500
+            C1     C2     C3     C4     C5     C6     C7   PROV
+P1           .    500      .      .      .      .      .    500
+P2         500      .      .      .      .      .      .    500
+P3           .      .    500      .      .    500      .   2500
+COM        500    500    500    500    500    500    500
+
+--- Balas-Hammer : étape 5 ---
+Pénalité maximale 25 sur : C5
+Arête choisie : (P3,C5) de coût 25 -> on y met 500
+            C1     C2     C3     C4     C5     C6     C7   PROV
+P1           .    500      .      .      .      .      .    500
+P2         500      .      .      .      .      .      .    500
+P3           .      .    500      .    500    500      .   2500
+COM        500    500    500    500    500    500    500
+
+--- Balas-Hammer : étape 6 ---
+Pénalité maximale 3 sur : C4, C7
+Arête choisie : (P3,C4) de coût 3 -> on y met 500
+            C1     C2     C3     C4     C5     C6     C7   PROV
+P1           .    500      .      .      .      .      .    500
+P2         500      .      .      .      .      .      .    500
+P3           .      .    500    500    500    500      .   2500
+COM        500    500    500    500    500    500    500
+
+--- Balas-Hammer : dernière case ---
+Arête restante : (P3,C7) de coût 3 -> on y met 500
+            C1     C2     C3     C4     C5     C6     C7   PROV
+P1           .    500      .      .      .      .      .    500
+P2         500      .      .      .      .      .      .    500
+P3           .      .    500    500    500    500    500   2500
+COM        500    500    500    500    500    500    500
+
+
+--- Résolution par marche-pied avec potentiel ---
+
+========== Marche-pied : itération 1 ==========
+            C1     C2     C3     C4     C5     C6     C7   PROV
+P1           .    500      .      .      .      .      .    500
+P2         500      .      .      .      .      .      .    500
+P3           .      .    500    500    500    500    500   2500
+COM        500    500    500    500    500    500    500
+Coût total : 54000
+Nombre d'arêtes : 7 (n + m - 1 = 9)
+La proposition est dégénérée : il manque 2 arête(s).
+La proposition est acyclique.
+La proposition n'est pas connexe. Sous-graphes connexes :
+  {P1, C2}
+  {P2, C1}
+  {P3, C3, C4, C5, C6, C7}
+Arête ajoutée : (P1,C3) de coût 15
+Arête ajoutée : (P2,C7) de coût 19
+Potentiels :
+  E(P1)=0  E(P2)=31  E(P3)=15
+  E(C1)=30  E(C2)=-20  E(C3)=-15  E(C4)=12  E(C5)=-10  E(C6)=-11  E(C7)=12
+Table des coûts potentiels :
+            C1     C2     C3     C4     C5     C6     C7   PROV
+P1         -30     20     15    -12     10     11    -12    500
+P2           1     51     46     19     41     42     19    500
+P3         -15     35     30      3     25     26      3   2500
+COM        500    500    500    500    500    500    500
+Table des coûts marginaux :
+            C1     C2     C3     C4     C5     C6     C7   PROV
+P1         330      0      0     28      7      7     32    500
+P2           0     -1    -22     11    -19    -15      0    500
+P3          65      5      0      0      0      0      0   2500
+COM        500    500    500    500    500    500    500
+Arête améliorante : (P2,C3) de coût marginal -22
+Cycle détecté : (P3,C3) -> (P2,C3) -> (P2,C7) -> (P3,C7)
+Conditions sur le cycle :
+  (P2,C3) +  quantité actuelle : 0
+  (P2,C7) -  quantité actuelle : 0
+  (P3,C7) +  quantité actuelle : 500
+  (P3,C3) -  quantité actuelle : 500
+delta = 0
+Arête(s) supprimée(s) : (P2,C7)
+
+========== Marche-pied : itération 2 ==========
+            C1     C2     C3     C4     C5     C6     C7   PROV
+P1           .    500      0      .      .      .      .    500
+P2         500      .      0      .      .      .      .    500
+P3           .      .    500    500    500    500    500   2500
+COM        500    500    500    500    500    500    500
+Coût total : 54000
+Nombre d'arêtes : 9 (n + m - 1 = 9)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=9  E(P3)=15
+  E(C1)=8  E(C2)=-20  E(C3)=-15  E(C4)=12  E(C5)=-10  E(C6)=-11  E(C7)=12
+Table des coûts potentiels :
+            C1     C2     C3     C4     C5     C6     C7   PROV
+P1          -8     20     15    -12     10     11    -12    500
+P2           1     29     24     -3     19     20     -3    500
+P3           7     35     30      3     25     26      3   2500
+COM        500    500    500    500    500    500    500
+Table des coûts marginaux :
+            C1     C2     C3     C4     C5     C6     C7   PROV
+P1         308      0      0     28      7      7     32    500
+P2           0     21      0     33      3      7     22    500
+P3          43      5      0      0      0      0      0   2500
+COM        500    500    500    500    500    500    500
+Tous les coûts marginaux sont positifs ou nuls : la proposition est optimale.
+
+========== Proposition optimale ==========
+            C1     C2     C3     C4     C5     C6     C7   PROV
+P1           .    500      0      .      .      .      .    500
+P2         500      .      0      .      .      .      .    500
+P3           .      .    500    500    500    500    500   2500
+COM        500    500    500    500    500    500    500
+Coût optimal : 54000
+
+--- Solution optimale ---

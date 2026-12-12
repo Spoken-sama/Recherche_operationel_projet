@@ -1,0 +1,72 @@
+=== Problème : tableau_13.txt | Méthode : BH ===
+
+--- Tableau initial (coûts) ---
+
+--- Proposition initiale (BH) ---
+--- Balas-Hammer : étape 1 ---
+Pénalité maximale 9 sur : C3
+Arête choisie : (P2,C3) de coût 6 -> on y met 80
+            C1     C2     C3   PROV
+P1           .      .      .    150
+P2           .      .     80    150
+COM        100    120     80
+
+--- Balas-Hammer : étape 2 ---
+Pénalité maximale 7 sur : P2
+Arête choisie : (P2,C1) de coût 7 -> on y met 70
+            C1     C2     C3   PROV
+P1           .      .      .    150
+P2          70      .     80    150
+COM        100    120     80
+
+--- Balas-Hammer : étape 3 ---
+Pénalité maximale 12 sur : C1
+Arête choisie : (P1,C1) de coût 12 -> on y met 30
+            C1     C2     C3   PROV
+P1          30      .      .    150
+P2          70      .     80    150
+COM        100    120     80
+
+--- Balas-Hammer : dernière case ---
+Arête restante : (P1,C2) de coût 9 -> on y met 120
+            C1     C2     C3   PROV
+P1          30    120      .    150
+P2          70      .     80    150
+COM        100    120     80
+
+
+--- Résolution par marche-pied avec potentiel ---
+
+========== Marche-pied : itération 1 ==========
+            C1     C2     C3   PROV
+P1          30    120      .    150
+P2          70      .     80    150
+COM        100    120     80
+Coût total : 2410
+Nombre d'arêtes : 4 (n + m - 1 = 4)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=-5
+  E(C1)=-12  E(C2)=-9  E(C3)=-11
+Table des coûts potentiels :
+            C1     C2     C3   PROV
+P1          12      9     11    150
+P2           7      4      6    150
+COM        100    120     80
+Table des coûts marginaux :
+            C1     C2     C3   PROV
+P1           0      0      4    150
+P2           0     10      0    150
+COM        100    120     80
+Tous les coûts marginaux sont positifs ou nuls : la proposition est optimale.
+
+========== Proposition optimale ==========
+            C1     C2     C3   PROV
+P1          30    120      .    150
+P2          70      .     80    150
+COM        100    120     80
+Coût optimal : 2410
+
+--- Solution optimale ---

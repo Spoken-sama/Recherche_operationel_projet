@@ -1,0 +1,45 @@
+=== Problème : tableau_15.txt | Méthode : NO ===
+
+--- Tableau initial (coûts) ---
+
+--- Proposition initiale (NO) ---
+
+--- Résolution par marche-pied avec potentiel ---
+
+========== Marche-pied : itération 1 ==========
+            C1     C2     C3   PROV
+P1          40      .      .     40
+P2          10     60     10     80
+P3           .      .     40     40
+COM         50     60     50
+Coût total : 760
+Nombre d'arêtes : 5 (n + m - 1 = 5)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=2  E(P3)=-2
+  E(C1)=-4  E(C2)=-3  E(C3)=-6
+Table des coûts potentiels :
+            C1     C2     C3   PROV
+P1           4      3      6     40
+P2           6      5      8     80
+P3           2      1      4     40
+COM         50     60     50
+Table des coûts marginaux :
+            C1     C2     C3   PROV
+P1           0      4      6     40
+P2           0      0      0     80
+P3           9      6      0     40
+COM         50     60     50
+Tous les coûts marginaux sont positifs ou nuls : la proposition est optimale.
+
+========== Proposition optimale ==========
+            C1     C2     C3   PROV
+P1          40      .      .     40
+P2          10     60     10     80
+P3           .      .     40     40
+COM         50     60     50
+Coût optimal : 760
+
+--- Solution optimale ---

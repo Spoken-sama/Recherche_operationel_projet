@@ -1,0 +1,117 @@
+=== Problème : tableau_14.txt | Méthode : NO ===
+
+--- Tableau initial (coûts) ---
+
+--- Proposition initiale (NO) ---
+
+--- Résolution par marche-pied avec potentiel ---
+
+========== Marche-pied : itération 1 ==========
+            C1     C2     C3     C4   PROV
+P1          90     30      .      .    120
+P2           .     40     40      .     80
+P3           .      .     20     80    100
+COM         90     70     60     80
+Coût total : 2030
+Nombre d'arêtes : 6 (n + m - 1 = 6)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=-6  E(P3)=-1
+  E(C1)=-8  E(C2)=-13  E(C3)=-15  E(C4)=-1
+Table des coûts potentiels :
+            C1     C2     C3     C4   PROV
+P1           8     13     15      1    120
+P2           2      7      9     -5     80
+P3           7     12     14      0    100
+COM         90     70     60     80
+Table des coûts marginaux :
+            C1     C2     C3     C4   PROV
+P1           0      0     -5     -1    120
+P2          10      0      0      5     80
+P3           4     -2      0      0    100
+COM         90     70     60     80
+Arête améliorante : (P1,C3) de coût marginal -5
+Cycle détecté : (P1,C3) -> (P1,C2) -> (P2,C2) -> (P2,C3)
+Conditions sur le cycle :
+  (P1,C3) +  quantité actuelle : 0
+  (P1,C2) -  quantité actuelle : 30
+  (P2,C2) +  quantité actuelle : 40
+  (P2,C3) -  quantité actuelle : 40
+delta = 30
+Arête(s) supprimée(s) : (P1,C2)
+
+========== Marche-pied : itération 2 ==========
+            C1     C2     C3     C4   PROV
+P1          90      .     30      .    120
+P2           .     70     10      .     80
+P3           .      .     20     80    100
+COM         90     70     60     80
+Coût total : 1880
+Nombre d'arêtes : 6 (n + m - 1 = 6)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=-1  E(P3)=4
+  E(C1)=-8  E(C2)=-8  E(C3)=-10  E(C4)=4
+Table des coûts potentiels :
+            C1     C2     C3     C4   PROV
+P1           8      8     10     -4    120
+P2           7      7      9     -5     80
+P3          12     12     14      0    100
+COM         90     70     60     80
+Table des coûts marginaux :
+            C1     C2     C3     C4   PROV
+P1           0      5      0      4    120
+P2           5      0      0      5     80
+P3          -1     -2      0      0    100
+COM         90     70     60     80
+Arête améliorante : (P3,C2) de coût marginal -2
+Cycle détecté : (P3,C3) -> (P2,C3) -> (P2,C2) -> (P3,C2)
+Conditions sur le cycle :
+  (P3,C2) +  quantité actuelle : 0
+  (P3,C3) -  quantité actuelle : 20
+  (P2,C3) +  quantité actuelle : 10
+  (P2,C2) -  quantité actuelle : 70
+delta = 20
+Arête(s) supprimée(s) : (P3,C3)
+
+========== Marche-pied : itération 3 ==========
+            C1     C2     C3     C4   PROV
+P1          90      .     30      .    120
+P2           .     50     30      .     80
+P3           .     20      .     80    100
+COM         90     70     60     80
+Coût total : 1840
+Nombre d'arêtes : 6 (n + m - 1 = 6)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=-1  E(P3)=2
+  E(C1)=-8  E(C2)=-8  E(C3)=-10  E(C4)=2
+Table des coûts potentiels :
+            C1     C2     C3     C4   PROV
+P1           8      8     10     -2    120
+P2           7      7      9     -3     80
+P3          10     10     12      0    100
+COM         90     70     60     80
+Table des coûts marginaux :
+            C1     C2     C3     C4   PROV
+P1           0      5      0      2    120
+P2           5      0      0      3     80
+P3           1      0      2      0    100
+COM         90     70     60     80
+Tous les coûts marginaux sont positifs ou nuls : la proposition est optimale.
+
+========== Proposition optimale ==========
+            C1     C2     C3     C4   PROV
+P1          90      .     30      .    120
+P2           .     50     30      .     80
+P3           .     20      .     80    100
+COM         90     70     60     80
+Coût optimal : 1840
+
+--- Solution optimale ---

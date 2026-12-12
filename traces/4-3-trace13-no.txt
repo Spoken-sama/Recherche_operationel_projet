@@ -1,0 +1,74 @@
+=== Problème : tableau_13.txt | Méthode : NO ===
+
+--- Tableau initial (coûts) ---
+
+--- Proposition initiale (NO) ---
+
+--- Résolution par marche-pied avec potentiel ---
+
+========== Marche-pied : itération 1 ==========
+            C1     C2     C3   PROV
+P1         100     50      .    150
+P2           .     70     80    150
+COM        100    120     80
+Coût total : 3110
+Nombre d'arêtes : 4 (n + m - 1 = 4)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=5
+  E(C1)=-12  E(C2)=-9  E(C3)=-1
+Table des coûts potentiels :
+            C1     C2     C3   PROV
+P1          12      9      1    150
+P2          17     14      6    150
+COM        100    120     80
+Table des coûts marginaux :
+            C1     C2     C3   PROV
+P1           0      0     14    150
+P2         -10      0      0    150
+COM        100    120     80
+Arête améliorante : (P2,C1) de coût marginal -10
+Cycle détecté : (P1,C2) -> (P1,C1) -> (P2,C1) -> (P2,C2)
+Conditions sur le cycle :
+  (P2,C1) +  quantité actuelle : 0
+  (P2,C2) -  quantité actuelle : 70
+  (P1,C2) +  quantité actuelle : 50
+  (P1,C1) -  quantité actuelle : 100
+delta = 70
+Arête(s) supprimée(s) : (P2,C2)
+
+========== Marche-pied : itération 2 ==========
+            C1     C2     C3   PROV
+P1          30    120      .    150
+P2          70      .     80    150
+COM        100    120     80
+Coût total : 2410
+Nombre d'arêtes : 4 (n + m - 1 = 4)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=-5
+  E(C1)=-12  E(C2)=-9  E(C3)=-11
+Table des coûts potentiels :
+            C1     C2     C3   PROV
+P1          12      9     11    150
+P2           7      4      6    150
+COM        100    120     80
+Table des coûts marginaux :
+            C1     C2     C3   PROV
+P1           0      0      4    150
+P2           0     10      0    150
+COM        100    120     80
+Tous les coûts marginaux sont positifs ou nuls : la proposition est optimale.
+
+========== Proposition optimale ==========
+            C1     C2     C3   PROV
+P1          30    120      .    150
+P2          70      .     80    150
+COM        100    120     80
+Coût optimal : 2410
+
+--- Solution optimale ---

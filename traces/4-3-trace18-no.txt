@@ -1,0 +1,296 @@
+=== Problème : tableau_18.txt | Méthode : NO ===
+
+--- Tableau initial (coûts) ---
+
+--- Proposition initiale (NO) ---
+
+--- Résolution par marche-pied avec potentiel ---
+
+========== Marche-pied : itération 1 ==========
+            C1     C2     C3     C4     C5   PROV
+P1          50     30      .      .      .     80
+P2           .     40     20      .      .     60
+P3           .      .     40     30      .     70
+P4           .      .      .     10     80     90
+COM         50     70     60     40     80
+Coût total : 142100
+Nombre d'arêtes : 8 (n + m - 1 = 8)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=984  E(P3)=1967  E(P4)=2949
+  E(C1)=-999  E(C2)=-15  E(C3)=968  E(C4)=1950  E(C5)=2937
+Table des coûts potentiels :
+            C1     C2     C3     C4     C5   PROV
+P1         999     15   -968  -1950  -2937     80
+P2        1983    999     16   -966  -1953     60
+P3        2966   1982    999     17   -970     70
+P4        3948   2964   1981    999     12     90
+COM         50     70     60     40     80
+Table des coûts marginaux :
+            C1     C2     C3     C4     C5   PROV
+P1           0      0    979   2949   2957     80
+P2       -1969      0      0    979   2952     60
+P3       -2945  -1970      0      0    980     70
+P4       -2949  -2945  -1967      0      0     90
+COM         50     70     60     40     80
+Arête améliorante : (P4,C1) de coût marginal -2949
+Cycle détecté : (P2,C3) -> (P2,C2) -> (P1,C2) -> (P1,C1) -> (P4,C1) -> (P4,C4) -> (P3,C4) -> (P3,C3)
+Conditions sur le cycle :
+  (P4,C1) +  quantité actuelle : 0
+  (P4,C4) -  quantité actuelle : 10
+  (P3,C4) +  quantité actuelle : 30
+  (P3,C3) -  quantité actuelle : 40
+  (P2,C3) +  quantité actuelle : 20
+  (P2,C2) -  quantité actuelle : 40
+  (P1,C2) +  quantité actuelle : 30
+  (P1,C1) -  quantité actuelle : 50
+delta = 10
+Arête(s) supprimée(s) : (P4,C4)
+
+========== Marche-pied : itération 2 ==========
+            C1     C2     C3     C4     C5   PROV
+P1          40     40      .      .      .     80
+P2           .     30     30      .      .     60
+P3           .      .     30     40      .     70
+P4          10      .      .      .     80     90
+COM         50     70     60     40     80
+Coût total : 112610
+Nombre d'arêtes : 8 (n + m - 1 = 8)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=984  E(P3)=1967  E(P4)=0
+  E(C1)=-999  E(C2)=-15  E(C3)=968  E(C4)=1950  E(C5)=-12
+Table des coûts potentiels :
+            C1     C2     C3     C4     C5   PROV
+P1         999     15   -968  -1950     12     80
+P2        1983    999     16   -966    996     60
+P3        2966   1982    999     17   1979     70
+P4         999     15   -968  -1950     12     90
+COM         50     70     60     40     80
+Table des coûts marginaux :
+            C1     C2     C3     C4     C5   PROV
+P1           0      0    979   2949      8     80
+P2       -1969      0      0    979      3     60
+P3       -2945  -1970      0      0  -1969     70
+P4           0      4    982   2949      0     90
+COM         50     70     60     40     80
+Arête améliorante : (P3,C1) de coût marginal -2945
+Cycle détecté : (P2,C2) -> (P1,C2) -> (P1,C1) -> (P3,C1) -> (P3,C3) -> (P2,C3)
+Conditions sur le cycle :
+  (P3,C1) +  quantité actuelle : 0
+  (P3,C3) -  quantité actuelle : 30
+  (P2,C3) +  quantité actuelle : 30
+  (P2,C2) -  quantité actuelle : 30
+  (P1,C2) +  quantité actuelle : 40
+  (P1,C1) -  quantité actuelle : 40
+delta = 30
+Arête(s) supprimée(s) : (P3,C3), (P2,C2)
+
+========== Marche-pied : itération 3 ==========
+            C1     C2     C3     C4     C5   PROV
+P1          10     70      .      .      .     80
+P2           .      .     60      .      .     60
+P3          30      .      .     40      .     70
+P4          10      .      .      .     80     90
+COM         50     70     60     40     80
+Coût total : 24260
+Nombre d'arêtes : 7 (n + m - 1 = 8)
+La proposition est dégénérée : il manque 1 arête(s).
+La proposition est acyclique.
+La proposition n'est pas connexe. Sous-graphes connexes :
+  {P1, C1, C2, P3, P4, C4, C5}
+  {P2, C3}
+Arête ajoutée : (P1,C3) de coût 11
+Potentiels :
+  E(P1)=0  E(P2)=5  E(P3)=-978  E(P4)=0
+  E(C1)=-999  E(C2)=-15  E(C3)=-11  E(C4)=-995  E(C5)=-12
+Table des coûts potentiels :
+            C1     C2     C3     C4     C5   PROV
+P1         999     15     11    995     12     80
+P2        1004     20     16   1000     17     60
+P3          21   -963   -967     17   -966     70
+P4         999     15     11    995     12     90
+COM         50     70     60     40     80
+Table des coûts marginaux :
+            C1     C2     C3     C4     C5   PROV
+P1           0      0      0      4      8     80
+P2        -990    979      0   -987    982     60
+P3           0    975   1966      0    976     70
+P4           0      4      3      4      0     90
+COM         50     70     60     40     80
+Arête améliorante : (P2,C1) de coût marginal -990
+Cycle détecté : (P1,C3) -> (P1,C1) -> (P2,C1) -> (P2,C3)
+Conditions sur le cycle :
+  (P2,C1) +  quantité actuelle : 0
+  (P2,C3) -  quantité actuelle : 60
+  (P1,C3) +  quantité actuelle : 0
+  (P1,C1) -  quantité actuelle : 10
+delta = 10
+Arête(s) supprimée(s) : (P1,C1)
+
+========== Marche-pied : itération 4 ==========
+            C1     C2     C3     C4     C5   PROV
+P1           .     70     10      .      .     80
+P2          10      .     50      .      .     60
+P3          30      .      .     40      .     70
+P4          10      .      .      .     80     90
+COM         50     70     60     40     80
+Coût total : 14360
+Nombre d'arêtes : 8 (n + m - 1 = 8)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=5  E(P3)=12  E(P4)=990
+  E(C1)=-9  E(C2)=-15  E(C3)=-11  E(C4)=-5  E(C5)=978
+Table des coûts potentiels :
+            C1     C2     C3     C4     C5   PROV
+P1           9     15     11      5   -978     80
+P2          14     20     16     10   -973     60
+P3          21     27     23     17   -966     70
+P4         999   1005   1001    995     12     90
+COM         50     70     60     40     80
+Table des coûts marginaux :
+            C1     C2     C3     C4     C5   PROV
+P1         990      0      0    994    998     80
+P2           0    979      0      3   1972     60
+P3           0    -15    976      0    976     70
+P4           0   -986   -987      4      0     90
+COM         50     70     60     40     80
+Arête améliorante : (P4,C3) de coût marginal -987
+Cycle détecté : (P4,C3) -> (P2,C3) -> (P2,C1) -> (P4,C1)
+Conditions sur le cycle :
+  (P4,C3) +  quantité actuelle : 0
+  (P2,C3) -  quantité actuelle : 50
+  (P2,C1) +  quantité actuelle : 10
+  (P4,C1) -  quantité actuelle : 10
+delta = 10
+Arête(s) supprimée(s) : (P4,C1)
+
+========== Marche-pied : itération 5 ==========
+            C1     C2     C3     C4     C5   PROV
+P1           .     70     10      .      .     80
+P2          20      .     40      .      .     60
+P3          30      .      .     40      .     70
+P4           .      .     10      .     80     90
+COM         50     70     60     40     80
+Coût total : 4490
+Nombre d'arêtes : 8 (n + m - 1 = 8)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=5  E(P3)=12  E(P4)=3
+  E(C1)=-9  E(C2)=-15  E(C3)=-11  E(C4)=-5  E(C5)=-9
+Table des coûts potentiels :
+            C1     C2     C3     C4     C5   PROV
+P1           9     15     11      5      9     80
+P2          14     20     16     10     14     60
+P3          21     27     23     17     21     70
+P4          12     18     14      8     12     90
+COM         50     70     60     40     80
+Table des coûts marginaux :
+            C1     C2     C3     C4     C5   PROV
+P1         990      0      0    994     11     80
+P2           0    979      0      3    985     60
+P3           0    -15    976      0    -11     70
+P4         987      1      0    991      0     90
+COM         50     70     60     40     80
+Arête améliorante : (P3,C2) de coût marginal -15
+Cycle détecté : (P2,C3) -> (P1,C3) -> (P1,C2) -> (P3,C2) -> (P3,C1) -> (P2,C1)
+Conditions sur le cycle :
+  (P3,C2) +  quantité actuelle : 0
+  (P3,C1) -  quantité actuelle : 30
+  (P2,C1) +  quantité actuelle : 20
+  (P2,C3) -  quantité actuelle : 40
+  (P1,C3) +  quantité actuelle : 10
+  (P1,C2) -  quantité actuelle : 70
+delta = 30
+Arête(s) supprimée(s) : (P3,C1)
+
+========== Marche-pied : itération 6 ==========
+            C1     C2     C3     C4     C5   PROV
+P1           .     40     40      .      .     80
+P2          50      .     10      .      .     60
+P3           .     30      .     40      .     70
+P4           .      .     10      .     80     90
+COM         50     70     60     40     80
+Coût total : 4040
+Nombre d'arêtes : 8 (n + m - 1 = 8)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=5  E(P3)=-3  E(P4)=3
+  E(C1)=-9  E(C2)=-15  E(C3)=-11  E(C4)=-20  E(C5)=-9
+Table des coûts potentiels :
+            C1     C2     C3     C4     C5   PROV
+P1           9     15     11     20      9     80
+P2          14     20     16     25     14     60
+P3           6     12      8     17      6     70
+P4          12     18     14     23     12     90
+COM         50     70     60     40     80
+Table des coûts marginaux :
+            C1     C2     C3     C4     C5   PROV
+P1         990      0      0    979     11     80
+P2           0    979      0    -12    985     60
+P3          15      0    991      0      4     70
+P4         987      1      0    976      0     90
+COM         50     70     60     40     80
+Arête améliorante : (P2,C4) de coût marginal -12
+Cycle détecté : (P2,C3) -> (P1,C3) -> (P1,C2) -> (P3,C2) -> (P3,C4) -> (P2,C4)
+Conditions sur le cycle :
+  (P2,C4) +  quantité actuelle : 0
+  (P2,C3) -  quantité actuelle : 10
+  (P1,C3) +  quantité actuelle : 40
+  (P1,C2) -  quantité actuelle : 40
+  (P3,C2) +  quantité actuelle : 30
+  (P3,C4) -  quantité actuelle : 40
+delta = 10
+Arête(s) supprimée(s) : (P2,C3)
+
+========== Marche-pied : itération 7 ==========
+            C1     C2     C3     C4     C5   PROV
+P1           .     30     50      .      .     80
+P2          50      .      .     10      .     60
+P3           .     40      .     30      .     70
+P4           .      .     10      .     80     90
+COM         50     70     60     40     80
+Coût total : 3920
+Nombre d'arêtes : 8 (n + m - 1 = 8)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=-7  E(P3)=-3  E(P4)=3
+  E(C1)=-21  E(C2)=-15  E(C3)=-11  E(C4)=-20  E(C5)=-9
+Table des coûts potentiels :
+            C1     C2     C3     C4     C5   PROV
+P1          21     15     11     20      9     80
+P2          14      8      4     13      2     60
+P3          18     12      8     17      6     70
+P4          24     18     14     23     12     90
+COM         50     70     60     40     80
+Table des coûts marginaux :
+            C1     C2     C3     C4     C5   PROV
+P1         978      0      0    979     11     80
+P2           0    991     12      0    997     60
+P3           3      0    991      0      4     70
+P4         975      1      0    976      0     90
+COM         50     70     60     40     80
+Tous les coûts marginaux sont positifs ou nuls : la proposition est optimale.
+
+========== Proposition optimale ==========
+            C1     C2     C3     C4     C5   PROV
+P1           .     30     50      .      .     80
+P2          50      .      .     10      .     60
+P3           .     40      .     30      .     70
+P4           .      .     10      .     80     90
+COM         50     70     60     40     80
+Coût optimal : 3920
+
+--- Solution optimale ---

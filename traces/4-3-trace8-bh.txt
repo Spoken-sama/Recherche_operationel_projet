@@ -1,0 +1,118 @@
+=== Problème : tableau_8.txt | Méthode : BH ===
+
+--- Tableau initial (coûts) ---
+
+--- Proposition initiale (BH) ---
+--- Balas-Hammer : étape 1 ---
+Pénalité maximale 40 sur : P2
+Arête choisie : (P2,C1) de coût 10 -> on y met 200
+            C1     C2   PROV
+P1           .      .    100
+P2         200      .    200
+P3           .      .    100
+P4           .      .    200
+P5           .      .    200
+COM        300    500
+
+--- Balas-Hammer : étape 2 ---
+Pénalité maximale 30 sur : P1
+Arête choisie : (P1,C2) de coût 20 -> on y met 100
+            C1     C2   PROV
+P1           .    100    100
+P2         200      .    200
+P3           .      .    100
+P4           .      .    200
+P5           .      .    200
+COM        300    500
+
+--- Balas-Hammer : étape 3 ---
+Pénalité maximale 32 sur : C2
+Arête choisie : (P5,C2) de coût 8 -> on y met 200
+            C1     C2   PROV
+P1           .    100    100
+P2         200      .    200
+P3           .      .    100
+P4           .      .    200
+P5           .    200    200
+COM        300    500
+
+--- Balas-Hammer : étape 4 ---
+Pénalité maximale 20 sur : C1
+Arête choisie : (P4,C1) de coût 35 -> on y met 100
+            C1     C2   PROV
+P1           .    100    100
+P2         200      .    200
+P3           .      .    100
+P4         100      .    200
+P5           .    200    200
+COM        300    500
+
+--- Balas-Hammer : étape 5 ---
+Pénalité maximale 45 sur : P4
+Arête choisie : (P4,C2) de coût 45 -> on y met 100
+            C1     C2   PROV
+P1           .    100    100
+P2         200      .    200
+P3           .      .    100
+P4         100    100    200
+P5           .    200    200
+COM        300    500
+
+--- Balas-Hammer : dernière case ---
+Arête restante : (P3,C2) de coût 40 -> on y met 100
+            C1     C2   PROV
+P1           .    100    100
+P2         200      .    200
+P3           .    100    100
+P4         100    100    200
+P5           .    200    200
+COM        300    500
+
+
+--- Résolution par marche-pied avec potentiel ---
+
+========== Marche-pied : itération 1 ==========
+            C1     C2   PROV
+P1           .    100    100
+P2         200      .    200
+P3           .    100    100
+P4         100    100    200
+P5           .    200    200
+COM        300    500
+Coût total : 17600
+Nombre d'arêtes : 6 (n + m - 1 = 6)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=0  E(P3)=20  E(P4)=25  E(P5)=-12
+  E(C1)=-10  E(C2)=-20
+Table des coûts potentiels :
+            C1     C2   PROV
+P1          10     20    100
+P2          10     20    200
+P3          30     40    100
+P4          35     45    200
+P5          -2      8    200
+COM        300    500
+Table des coûts marginaux :
+            C1     C2   PROV
+P1          40      0    100
+P2           0     30    200
+P3          25      0    100
+P4           0      0    200
+P5          14      0    200
+COM        300    500
+Tous les coûts marginaux sont positifs ou nuls : la proposition est optimale.
+
+========== Proposition optimale ==========
+            C1     C2   PROV
+P1           .    100    100
+P2         200      .    200
+P3           .    100    100
+P4         100    100    200
+P5           .    200    200
+COM        300    500
+Coût optimal : 17600
+
+--- Solution optimale ---

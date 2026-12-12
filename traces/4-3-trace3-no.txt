@@ -1,0 +1,74 @@
+=== Problème : tableau_3.txt | Méthode : NO ===
+
+--- Tableau initial (coûts) ---
+
+--- Proposition initiale (NO) ---
+
+--- Résolution par marche-pied avec potentiel ---
+
+========== Marche-pied : itération 1 ==========
+            C1     C2   PROV
+P1         100    500    600
+P2           .    500    500
+COM        100   1000
+Coût total : 38000
+Nombre d'arêtes : 3 (n + m - 1 = 3)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=30
+  E(C1)=-30  E(C2)=-20
+Table des coûts potentiels :
+            C1     C2   PROV
+P1          30     20    600
+P2          60     50    500
+COM        100   1000
+Table des coûts marginaux :
+            C1     C2   PROV
+P1           0      0    600
+P2         -50      0    500
+COM        100   1000
+Arête améliorante : (P2,C1) de coût marginal -50
+Cycle détecté : (P1,C2) -> (P1,C1) -> (P2,C1) -> (P2,C2)
+Conditions sur le cycle :
+  (P2,C1) +  quantité actuelle : 0
+  (P2,C2) -  quantité actuelle : 500
+  (P1,C2) +  quantité actuelle : 500
+  (P1,C1) -  quantité actuelle : 100
+delta = 100
+Arête(s) supprimée(s) : (P1,C1)
+
+========== Marche-pied : itération 2 ==========
+            C1     C2   PROV
+P1           .    600    600
+P2         100    400    500
+COM        100   1000
+Coût total : 33000
+Nombre d'arêtes : 3 (n + m - 1 = 3)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=30
+  E(C1)=20  E(C2)=-20
+Table des coûts potentiels :
+            C1     C2   PROV
+P1         -20     20    600
+P2          10     50    500
+COM        100   1000
+Table des coûts marginaux :
+            C1     C2   PROV
+P1          50      0    600
+P2           0      0    500
+COM        100   1000
+Tous les coûts marginaux sont positifs ou nuls : la proposition est optimale.
+
+========== Proposition optimale ==========
+            C1     C2   PROV
+P1           .    600    600
+P2         100    400    500
+COM        100   1000
+Coût optimal : 33000
+
+--- Solution optimale ---

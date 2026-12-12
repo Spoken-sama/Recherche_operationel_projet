@@ -1,0 +1,167 @@
+=== Problème : tableau_18.txt | Méthode : BH ===
+
+--- Tableau initial (coûts) ---
+
+--- Proposition initiale (BH) ---
+--- Balas-Hammer : étape 1 ---
+Pénalité maximale 7 sur : C1
+Arête choisie : (P2,C1) de coût 14 -> on y met 50
+            C1     C2     C3     C4     C5   PROV
+P1           .      .      .      .      .     80
+P2          50      .      .      .      .     60
+P3           .      .      .      .      .     70
+P4           .      .      .      .      .     90
+COM         50     70     60     40     80
+
+--- Balas-Hammer : étape 2 ---
+Pénalité maximale 4 sur : P1, C4
+Arête choisie : (P1,C3) de coût 11 -> on y met 60
+            C1     C2     C3     C4     C5   PROV
+P1           .      .     60      .      .     80
+P2          50      .      .      .      .     60
+P3           .      .      .      .      .     70
+P4           .      .      .      .      .     90
+COM         50     70     60     40     80
+
+--- Balas-Hammer : étape 3 ---
+Pénalité maximale 986 sur : P2
+Arête choisie : (P2,C4) de coût 13 -> on y met 10
+            C1     C2     C3     C4     C5   PROV
+P1           .      .     60      .      .     80
+P2          50      .      .     10      .     60
+P3           .      .      .      .      .     70
+P4           .      .      .      .      .     90
+COM         50     70     60     40     80
+
+--- Balas-Hammer : étape 4 ---
+Pénalité maximale 982 sur : C4
+Arête choisie : (P3,C4) de coût 17 -> on y met 30
+            C1     C2     C3     C4     C5   PROV
+P1           .      .     60      .      .     80
+P2          50      .      .     10      .     60
+P3           .      .      .     30      .     70
+P4           .      .      .      .      .     90
+COM         50     70     60     40     80
+
+--- Balas-Hammer : étape 5 ---
+Pénalité maximale 7 sur : P4
+Arête choisie : (P4,C5) de coût 12 -> on y met 80
+            C1     C2     C3     C4     C5   PROV
+P1           .      .     60      .      .     80
+P2          50      .      .     10      .     60
+P3           .      .      .     30      .     70
+P4           .      .      .      .     80     90
+COM         50     70     60     40     80
+
+--- Balas-Hammer : étape 6 ---
+Pénalité maximale 19 sur : P4
+Arête choisie : (P4,C2) de coût 19 -> on y met 10
+            C1     C2     C3     C4     C5   PROV
+P1           .      .     60      .      .     80
+P2          50      .      .     10      .     60
+P3           .      .      .     30      .     70
+P4           .     10      .      .     80     90
+COM         50     70     60     40     80
+
+--- Balas-Hammer : étape 7 ---
+Pénalité maximale 15 sur : P1
+Arête choisie : (P1,C2) de coût 15 -> on y met 20
+            C1     C2     C3     C4     C5   PROV
+P1           .     20     60      .      .     80
+P2          50      .      .     10      .     60
+P3           .      .      .     30      .     70
+P4           .     10      .      .     80     90
+COM         50     70     60     40     80
+
+--- Balas-Hammer : dernière case ---
+Arête restante : (P3,C2) de coût 12 -> on y met 40
+            C1     C2     C3     C4     C5   PROV
+P1           .     20     60      .      .     80
+P2          50      .      .     10      .     60
+P3           .     40      .     30      .     70
+P4           .     10      .      .     80     90
+COM         50     70     60     40     80
+
+
+--- Résolution par marche-pied avec potentiel ---
+
+========== Marche-pied : itération 1 ==========
+            C1     C2     C3     C4     C5   PROV
+P1           .     20     60      .      .     80
+P2          50      .      .     10      .     60
+P3           .     40      .     30      .     70
+P4           .     10      .      .     80     90
+COM         50     70     60     40     80
+Coût total : 3930
+Nombre d'arêtes : 8 (n + m - 1 = 8)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=-7  E(P3)=-3  E(P4)=4
+  E(C1)=-21  E(C2)=-15  E(C3)=-11  E(C4)=-20  E(C5)=-8
+Table des coûts potentiels :
+            C1     C2     C3     C4     C5   PROV
+P1          21     15     11     20      8     80
+P2          14      8      4     13      1     60
+P3          18     12      8     17      5     70
+P4          25     19     15     24     12     90
+COM         50     70     60     40     80
+Table des coûts marginaux :
+            C1     C2     C3     C4     C5   PROV
+P1         978      0      0    979     12     80
+P2           0    991     12      0    998     60
+P3           3      0    991      0      5     70
+P4         974      0     -1    975      0     90
+COM         50     70     60     40     80
+Arête améliorante : (P4,C3) de coût marginal -1
+Cycle détecté : (P1,C3) -> (P1,C2) -> (P4,C2) -> (P4,C3)
+Conditions sur le cycle :
+  (P4,C3) +  quantité actuelle : 0
+  (P1,C3) -  quantité actuelle : 60
+  (P1,C2) +  quantité actuelle : 20
+  (P4,C2) -  quantité actuelle : 10
+delta = 10
+Arête(s) supprimée(s) : (P4,C2)
+
+========== Marche-pied : itération 2 ==========
+            C1     C2     C3     C4     C5   PROV
+P1           .     30     50      .      .     80
+P2          50      .      .     10      .     60
+P3           .     40      .     30      .     70
+P4           .      .     10      .     80     90
+COM         50     70     60     40     80
+Coût total : 3920
+Nombre d'arêtes : 8 (n + m - 1 = 8)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=-7  E(P3)=-3  E(P4)=3
+  E(C1)=-21  E(C2)=-15  E(C3)=-11  E(C4)=-20  E(C5)=-9
+Table des coûts potentiels :
+            C1     C2     C3     C4     C5   PROV
+P1          21     15     11     20      9     80
+P2          14      8      4     13      2     60
+P3          18     12      8     17      6     70
+P4          24     18     14     23     12     90
+COM         50     70     60     40     80
+Table des coûts marginaux :
+            C1     C2     C3     C4     C5   PROV
+P1         978      0      0    979     11     80
+P2           0    991     12      0    997     60
+P3           3      0    991      0      4     70
+P4         975      1      0    976      0     90
+COM         50     70     60     40     80
+Tous les coûts marginaux sont positifs ou nuls : la proposition est optimale.
+
+========== Proposition optimale ==========
+            C1     C2     C3     C4     C5   PROV
+P1           .     30     50      .      .     80
+P2          50      .      .     10      .     60
+P3           .     40      .     30      .     70
+P4           .      .     10      .     80     90
+COM         50     70     60     40     80
+Coût optimal : 3920
+
+--- Solution optimale ---

@@ -1,0 +1,137 @@
+=== Problème : tableau_8.txt | Méthode : NO ===
+
+--- Tableau initial (coûts) ---
+
+--- Proposition initiale (NO) ---
+
+--- Résolution par marche-pied avec potentiel ---
+
+========== Marche-pied : itération 1 ==========
+            C1     C2   PROV
+P1         100      .    100
+P2         200      .    200
+P3           0    100    100
+P4           .    200    200
+P5           .    200    200
+COM        300    500
+Coût total : 21600
+Nombre d'arêtes : 6 (n + m - 1 = 6)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=-40  E(P3)=5  E(P4)=10  E(P5)=-27
+  E(C1)=-50  E(C2)=-35
+Table des coûts potentiels :
+            C1     C2   PROV
+P1          50     35    100
+P2          10     -5    200
+P3          55     40    100
+P4          60     45    200
+P5          23      8    200
+COM        300    500
+Table des coûts marginaux :
+            C1     C2   PROV
+P1           0    -15    100
+P2           0     55    200
+P3           0      0    100
+P4         -25      0    200
+P5         -11      0    200
+COM        300    500
+Arête améliorante : (P4,C1) de coût marginal -25
+Cycle détecté : (P4,C1) -> (P3,C1) -> (P3,C2) -> (P4,C2)
+Conditions sur le cycle :
+  (P4,C1) +  quantité actuelle : 0
+  (P3,C1) -  quantité actuelle : 0
+  (P3,C2) +  quantité actuelle : 100
+  (P4,C2) -  quantité actuelle : 200
+delta = 0
+Arête(s) supprimée(s) : (P3,C1)
+
+========== Marche-pied : itération 2 ==========
+            C1     C2   PROV
+P1         100      .    100
+P2         200      .    200
+P3           .    100    100
+P4           0    200    200
+P5           .    200    200
+COM        300    500
+Coût total : 21600
+Nombre d'arêtes : 6 (n + m - 1 = 6)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=-40  E(P3)=-20  E(P4)=-15  E(P5)=-52
+  E(C1)=-50  E(C2)=-60
+Table des coûts potentiels :
+            C1     C2   PROV
+P1          50     60    100
+P2          10     20    200
+P3          30     40    100
+P4          35     45    200
+P5          -2      8    200
+COM        300    500
+Table des coûts marginaux :
+            C1     C2   PROV
+P1           0    -40    100
+P2           0     30    200
+P3          25      0    100
+P4           0      0    200
+P5          14      0    200
+COM        300    500
+Arête améliorante : (P1,C2) de coût marginal -40
+Cycle détecté : (P1,C2) -> (P1,C1) -> (P4,C1) -> (P4,C2)
+Conditions sur le cycle :
+  (P1,C2) +  quantité actuelle : 0
+  (P1,C1) -  quantité actuelle : 100
+  (P4,C1) +  quantité actuelle : 0
+  (P4,C2) -  quantité actuelle : 200
+delta = 100
+Arête(s) supprimée(s) : (P1,C1)
+
+========== Marche-pied : itération 3 ==========
+            C1     C2   PROV
+P1           .    100    100
+P2         200      .    200
+P3           .    100    100
+P4         100    100    200
+P5           .    200    200
+COM        300    500
+Coût total : 17600
+Nombre d'arêtes : 6 (n + m - 1 = 6)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=0  E(P3)=20  E(P4)=25  E(P5)=-12
+  E(C1)=-10  E(C2)=-20
+Table des coûts potentiels :
+            C1     C2   PROV
+P1          10     20    100
+P2          10     20    200
+P3          30     40    100
+P4          35     45    200
+P5          -2      8    200
+COM        300    500
+Table des coûts marginaux :
+            C1     C2   PROV
+P1          40      0    100
+P2           0     30    200
+P3          25      0    100
+P4           0      0    200
+P5          14      0    200
+COM        300    500
+Tous les coûts marginaux sont positifs ou nuls : la proposition est optimale.
+
+========== Proposition optimale ==========
+            C1     C2   PROV
+P1           .    100    100
+P2         200      .    200
+P3           .    100    100
+P4         100    100    200
+P5           .    200    200
+COM        300    500
+Coût optimal : 17600
+
+--- Solution optimale ---

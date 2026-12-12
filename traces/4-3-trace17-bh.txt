@@ -1,0 +1,181 @@
+=== Problème : tableau_17.txt | Méthode : BH ===
+
+--- Tableau initial (coûts) ---
+
+--- Proposition initiale (BH) ---
+--- Balas-Hammer : étape 1 ---
+Pénalité maximale 10 sur : P1, P2, P3, P4, C1, C2, C3, C4
+Arête choisie : (P4,C4) de coût 10 -> on y met 30
+            C1     C2     C3     C4   PROV
+P1           .      .      .      .     30
+P2           .      .      .      .     50
+P3           .      .      .      .     40
+P4           .      .      .     30     60
+COM         50     40     60     30
+
+--- Balas-Hammer : étape 2 ---
+Pénalité maximale 10 sur : P1, P2, P3, C1, C2, C3
+Arête choisie : (P1,C3) de coût 10 -> on y met 30
+            C1     C2     C3     C4   PROV
+P1           .      .     30      .     30
+P2           .      .      .      .     50
+P3           .      .      .      .     40
+P4           .      .      .     30     60
+COM         50     40     60     30
+
+--- Balas-Hammer : étape 3 ---
+Pénalité maximale 10 sur : P2, P3, C1, C2
+Arête choisie : (P2,C1) de coût 10 -> on y met 50
+            C1     C2     C3     C4   PROV
+P1           .      .     30      .     30
+P2          50      .      .      .     50
+P3           .      .      .      .     40
+P4           .      .      .     30     60
+COM         50     40     60     30
+
+--- Balas-Hammer : étape 4 ---
+Pénalité maximale 10 sur : P3, P4, C2, C3
+Arête choisie : (P3,C2) de coût 10 -> on y met 40
+            C1     C2     C3     C4   PROV
+P1           .      .     30      .     30
+P2          50      .      .      .     50
+P3           .     40      .      .     40
+P4           .      .      .     30     60
+COM         50     40     60     30
+
+--- Balas-Hammer : dernière case ---
+Arête restante : (P4,C3) de coût 30 -> on y met 30
+            C1     C2     C3     C4   PROV
+P1           .      .     30      .     30
+P2          50      .      .      .     50
+P3           .     40      .      .     40
+P4           .      .     30     30     60
+COM         50     40     60     30
+
+
+--- Résolution par marche-pied avec potentiel ---
+
+========== Marche-pied : itération 1 ==========
+            C1     C2     C3     C4   PROV
+P1           .      .     30      .     30
+P2          50      .      .      .     50
+P3           .     40      .      .     40
+P4           .      .     30     30     60
+COM         50     40     60     30
+Coût total : 2400
+Nombre d'arêtes : 5 (n + m - 1 = 7)
+La proposition est dégénérée : il manque 2 arête(s).
+La proposition est acyclique.
+La proposition n'est pas connexe. Sous-graphes connexes :
+  {P1, C3, P4, C4}
+  {P2, C1}
+  {P3, C2}
+Arête ajoutée : (P1,C1) de coût 20
+Arête ajoutée : (P1,C2) de coût 20
+Potentiels :
+  E(P1)=0  E(P2)=-10  E(P3)=-10  E(P4)=20
+  E(C1)=-20  E(C2)=-20  E(C3)=-10  E(C4)=10
+Table des coûts potentiels :
+            C1     C2     C3     C4   PROV
+P1          20     20     10    -10     30
+P2          10     10      0    -20     50
+P3          10     10      0    -20     40
+P4          40     40     30     10     60
+COM         50     40     60     30
+Table des coûts marginaux :
+            C1     C2     C3     C4   PROV
+P1           0      0      0     40     30
+P2           0     20     20     40     50
+P3          20      0     20     40     40
+P4         -20    -20      0      0     60
+COM         50     40     60     30
+Arête améliorante : (P4,C1) de coût marginal -20
+Cycle détecté : (P1,C3) -> (P1,C1) -> (P4,C1) -> (P4,C3)
+Conditions sur le cycle :
+  (P4,C1) +  quantité actuelle : 0
+  (P4,C3) -  quantité actuelle : 30
+  (P1,C3) +  quantité actuelle : 30
+  (P1,C1) -  quantité actuelle : 0
+delta = 0
+Arête(s) supprimée(s) : (P1,C1)
+
+========== Marche-pied : itération 2 ==========
+            C1     C2     C3     C4   PROV
+P1           .      0     30      .     30
+P2          50      .      .      .     50
+P3           .     40      .      .     40
+P4           0      .     30     30     60
+COM         50     40     60     30
+Coût total : 2400
+Nombre d'arêtes : 7 (n + m - 1 = 7)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=10  E(P3)=-10  E(P4)=20
+  E(C1)=0  E(C2)=-20  E(C3)=-10  E(C4)=10
+Table des coûts potentiels :
+            C1     C2     C3     C4   PROV
+P1           0     20     10    -10     30
+P2          10     30     20      0     50
+P3         -10     10      0    -20     40
+P4          20     40     30     10     60
+COM         50     40     60     30
+Table des coûts marginaux :
+            C1     C2     C3     C4   PROV
+P1          20      0      0     40     30
+P2           0      0      0     20     50
+P3          40      0     20     40     40
+P4           0    -20      0      0     60
+COM         50     40     60     30
+Arête améliorante : (P4,C2) de coût marginal -20
+Cycle détecté : (P1,C3) -> (P1,C2) -> (P4,C2) -> (P4,C3)
+Conditions sur le cycle :
+  (P4,C2) +  quantité actuelle : 0
+  (P4,C3) -  quantité actuelle : 30
+  (P1,C3) +  quantité actuelle : 30
+  (P1,C2) -  quantité actuelle : 0
+delta = 0
+Arête(s) supprimée(s) : (P1,C2)
+
+========== Marche-pied : itération 3 ==========
+            C1     C2     C3     C4   PROV
+P1           .      .     30      .     30
+P2          50      .      .      .     50
+P3           .     40      .      .     40
+P4           0      0     30     30     60
+COM         50     40     60     30
+Coût total : 2400
+Nombre d'arêtes : 7 (n + m - 1 = 7)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=10  E(P3)=10  E(P4)=20
+  E(C1)=0  E(C2)=0  E(C3)=-10  E(C4)=10
+Table des coûts potentiels :
+            C1     C2     C3     C4   PROV
+P1           0      0     10    -10     30
+P2          10     10     20      0     50
+P3          10     10     20      0     40
+P4          20     20     30     10     60
+COM         50     40     60     30
+Table des coûts marginaux :
+            C1     C2     C3     C4   PROV
+P1          20     20      0     40     30
+P2           0     20      0     20     50
+P3          20      0      0     20     40
+P4           0      0      0      0     60
+COM         50     40     60     30
+Tous les coûts marginaux sont positifs ou nuls : la proposition est optimale.
+
+========== Proposition optimale ==========
+            C1     C2     C3     C4   PROV
+P1           .      .     30      .     30
+P2          50      .      .      .     50
+P3           .     40      .      .     40
+P4           0      0     30     30     60
+COM         50     40     60     30
+Coût optimal : 2400
+
+--- Solution optimale ---

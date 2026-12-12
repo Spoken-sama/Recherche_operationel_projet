@@ -1,0 +1,206 @@
+=== Problème : tableau_9.txt | Méthode : BH ===
+
+--- Tableau initial (coûts) ---
+
+--- Proposition initiale (BH) ---
+--- Balas-Hammer : étape 1 ---
+Pénalité maximale 37 sur : P5
+Arête choisie : (P5,C3) de coût 3 -> on y met 100
+            C1     C2     C3   PROV
+P1           .      .      .    100
+P2           .      .      .    100
+P3           .      .      .    100
+P4           .      .      .    100
+P5           .      .    100    100
+P6           .      .      .    100
+P7           .      .      .    100
+COM        400    200    100
+
+--- Balas-Hammer : étape 2 ---
+Pénalité maximale 46 sur : P7
+Arête choisie : (P7,C2) de coût 4 -> on y met 100
+            C1     C2     C3   PROV
+P1           .      .      .    100
+P2           .      .      .    100
+P3           .      .      .    100
+P4           .      .      .    100
+P5           .      .    100    100
+P6           .      .      .    100
+P7           .    100      .    100
+COM        400    200    100
+
+--- Balas-Hammer : étape 3 ---
+Pénalité maximale 40 sur : P2
+Arête choisie : (P2,C1) de coût 10 -> on y met 100
+            C1     C2     C3   PROV
+P1           .      .      .    100
+P2         100      .      .    100
+P3           .      .      .    100
+P4           .      .      .    100
+P5           .      .    100    100
+P6           .      .      .    100
+P7           .    100      .    100
+COM        400    200    100
+
+--- Balas-Hammer : étape 4 ---
+Pénalité maximale 33 sur : P6
+Arête choisie : (P6,C1) de coût 5 -> on y met 100
+            C1     C2     C3   PROV
+P1           .      .      .    100
+P2         100      .      .    100
+P3           .      .      .    100
+P4           .      .      .    100
+P5           .      .    100    100
+P6         100      .      .    100
+P7           .    100      .    100
+COM        400    200    100
+
+--- Balas-Hammer : étape 5 ---
+Pénalité maximale 10 sur : P1
+Arête choisie : (P1,C2) de coût 20 -> on y met 100
+            C1     C2     C3   PROV
+P1           .    100      .    100
+P2         100      .      .    100
+P3           .      .      .    100
+P4           .      .      .    100
+P5           .      .    100    100
+P6         100      .      .    100
+P7           .    100      .    100
+COM        400    200    100
+
+--- Balas-Hammer : étape 6 ---
+Pénalité maximale 9 sur : P3
+Arête choisie : (P3,C1) de coût 9 -> on y met 100
+            C1     C2     C3   PROV
+P1           .    100      .    100
+P2         100      .      .    100
+P3         100      .      .    100
+P4           .      .      .    100
+P5           .      .    100    100
+P6         100      .      .    100
+P7           .    100      .    100
+COM        400    200    100
+
+--- Balas-Hammer : dernière case ---
+Arête restante : (P4,C1) de coût 6 -> on y met 100
+            C1     C2     C3   PROV
+P1           .    100      .    100
+P2         100      .      .    100
+P3         100      .      .    100
+P4         100      .      .    100
+P5           .      .    100    100
+P6         100      .      .    100
+P7           .    100      .    100
+COM        400    200    100
+
+
+--- Résolution par marche-pied avec potentiel ---
+
+========== Marche-pied : itération 1 ==========
+            C1     C2     C3   PROV
+P1           .    100      .    100
+P2         100      .      .    100
+P3         100      .      .    100
+P4         100      .      .    100
+P5           .      .    100    100
+P6         100      .      .    100
+P7           .    100      .    100
+COM        400    200    100
+Coût total : 5700
+Nombre d'arêtes : 7 (n + m - 1 = 9)
+La proposition est dégénérée : il manque 2 arête(s).
+La proposition est acyclique.
+La proposition n'est pas connexe. Sous-graphes connexes :
+  {P1, C2, P7}
+  {P2, C1, P3, P4, P6}
+  {P5, C3}
+Arête ajoutée : (P2,C3) de coût 2
+Arête ajoutée : (P4,C2) de coût 2
+Potentiels :
+  E(P1)=0  E(P2)=-14  E(P3)=-15  E(P4)=-18  E(P5)=-13  E(P6)=-19  E(P7)=-16
+  E(C1)=-24  E(C2)=-20  E(C3)=-16
+Table des coûts potentiels :
+            C1     C2     C3   PROV
+P1          24     20     16    100
+P2          10      6      2    100
+P3           9      5      1    100
+P4           6      2     -2    100
+P5          11      7      3    100
+P6           5      1     -3    100
+P7           8      4      0    100
+COM        400    200    100
+Table des coûts marginaux :
+            C1     C2     C3   PROV
+P1           6      0     -1    100
+P2           0     44      0    100
+P3           0      5     29    100
+P4           0      0     31    100
+P5          39     33      0    100
+P6           0     37     30    100
+P7          42      0     22    100
+COM        400    200    100
+Arête améliorante : (P1,C3) de coût marginal -1
+Cycle détecté : (P2,C3) -> (P1,C3) -> (P1,C2) -> (P4,C2) -> (P4,C1) -> (P2,C1)
+Conditions sur le cycle :
+  (P1,C3) +  quantité actuelle : 0
+  (P1,C2) -  quantité actuelle : 100
+  (P4,C2) +  quantité actuelle : 0
+  (P4,C1) -  quantité actuelle : 100
+  (P2,C1) +  quantité actuelle : 100
+  (P2,C3) -  quantité actuelle : 0
+delta = 0
+Arête(s) supprimée(s) : (P2,C3)
+
+========== Marche-pied : itération 2 ==========
+            C1     C2     C3   PROV
+P1           .    100      0    100
+P2         100      .      .    100
+P3         100      .      .    100
+P4         100      0      .    100
+P5           .      .    100    100
+P6         100      .      .    100
+P7           .    100      .    100
+COM        400    200    100
+Coût total : 5700
+Nombre d'arêtes : 9 (n + m - 1 = 9)
+La proposition n'est pas dégénérée.
+La proposition est acyclique.
+La proposition est connexe.
+Potentiels :
+  E(P1)=0  E(P2)=-14  E(P3)=-15  E(P4)=-18  E(P5)=-12  E(P6)=-19  E(P7)=-16
+  E(C1)=-24  E(C2)=-20  E(C3)=-15
+Table des coûts potentiels :
+            C1     C2     C3   PROV
+P1          24     20     15    100
+P2          10      6      1    100
+P3           9      5      0    100
+P4           6      2     -3    100
+P5          12      8      3    100
+P6           5      1     -4    100
+P7           8      4     -1    100
+COM        400    200    100
+Table des coûts marginaux :
+            C1     C2     C3   PROV
+P1           6      0      0    100
+P2           0     44      1    100
+P3           0      5     30    100
+P4           0      0     32    100
+P5          38     32      0    100
+P6           0     37     31    100
+P7          42      0     23    100
+COM        400    200    100
+Tous les coûts marginaux sont positifs ou nuls : la proposition est optimale.
+
+========== Proposition optimale ==========
+            C1     C2     C3   PROV
+P1           .    100      0    100
+P2         100      .      .    100
+P3         100      .      .    100
+P4         100      0      .    100
+P5           .      .    100    100
+P6         100      .      .    100
+P7           .    100      .    100
+COM        400    200    100
+Coût optimal : 5700
+
+--- Solution optimale ---
