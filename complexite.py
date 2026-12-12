@@ -1,10 +1,14 @@
+import builtins
 import math
 import os
 import random
 import sys
 import time
 
-import function
+import tableau
+import proposition_initiale
+import marche_pied
+
 
 def generer_probleme_aleatoire(n):
     # Problème n x n de la fiche (3.3.1) :
@@ -24,14 +28,18 @@ def generer_probleme_aleatoire(n):
 
 
 class SansAffichage:
-    # Pendant une mesure, les fonctions de function.py ne doivent rien afficher :
-    # le temps d'affichage fausserait les mesures. On remplace temporairement print et
-    # afficher_tableau dans le module function par des fonctions vides, puis on les remet.
+    # Neutralise print (dans tous les modules) et afficher_tableau
+    # pour ne pas fausser les mesures de temps CPU.
     def __enter__(self):
-        function.print = lambda *args, **kwargs: None
-        self.afficher_tableau = function.afficher_tableau
-        function.afficher_tableau = lambda *args, **kwargs: None
+        self.print_orig = builtins.print
+        builtins.print = lambda *args, **kwargs: None
+
+        self.aff_tableau = tableau.afficher_tableau
+        self.aff_marche = marche_pied.afficher_tableau
+        tableau.afficher_tableau = lambda *args, **kwargs: None
+        marche_pied.afficher_tableau = lambda *args, **kwargs: None
 
     def __exit__(self, *erreur):
-        del function.print
-        function.afficher_tableau = self.afficher_tableau
+        builtins.print = self.print_orig
+        tableau.afficher_tableau = self.aff_tableau
+        marche_pied.afficher_tableau = self.aff_marche
