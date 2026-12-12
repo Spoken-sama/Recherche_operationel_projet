@@ -3,168 +3,135 @@ import json
 import os
 import random
 import time
-
 import matplotlib.pyplot as plt
 
 import tableau
 import proposition_initiale
 import marche_pied
 
-FICHIER_RESULTATS = "resultats_complexite.json"
-DOSSIER_GRAPHIQUES = "graphiques"
-DERNIERS_RESULTATS = None
+JSON_PATH = "resultats_complexite.json"
+OUT_DIR = "graphiques"
 
 
-def generer_probleme_aleatoire(n):
-    # Matrice temp n x n tirée entre 1 et 100 pour construire Pi et Cj (problème équilibré)
+def gen_pb_equilibre(n):
+    # On génère d'abord une matrice temp n x n pour garantir sum(Pi) == sum(Cj)
     temp = []
-    for i in range(n):
+    for _ in range(n):
         ligne = []
-        for j in range(n):
+        for _ in range(n):
             ligne.append(random.randint(1, 100))
         temp.append(ligne)
 
-    dict_tableau = {"provisions": {}, "commandes": {}, "cases": {}, "base": set()}
+    dict_tableau = {
+        "provisions": {},
+        "commandes": {},
+        "cases": {},
+        "base": set()
+    }
 
     for i in range(n):
-        dict_tableau["provisions"]["P" + str(i + 1)] = sum(temp[i])
+        dict_tableau["provisions"][f"P{i+1}"] = sum(temp[i])
 
     for j in range(n):
-        somme_colonne = 0
+        tot_col = 0
         for i in range(n):
-            somme_colonne += temp[i][j]
-        dict_tableau["commandes"]["C" + str(j + 1)] = somme_colonne
+            tot_col += temp[i][j]
+        dict_tableau["commandes"][f"C{j+1}"] = tot_col
 
+    # Coûts unitaires aléatoires entre 1 et 100
     for i in range(n):
         for j in range(n):
-            dict_tableau["cases"][("P" + str(i + 1), "C" + str(j + 1))] = [random.randint(1, 100), 0]
+            dict_tableau["cases"][(f"P{i+1}", f"C{j+1}")] = [random.randint(1, 100), 0]
 
     return dict_tableau
 
 
-class SansAffichage:
-    # Coupe temporairement print et afficher_tableau pendant le chronométrage
-    def __enter__(self):
-        self.print_orig = builtins.print
-        builtins.print = lambda *args, **kwargs: None
+def bench_un_tirage(n):
+    pb = gen_pb_equilibre(n)
 
-        self.aff_tableau = tableau.afficher_tableau
-        self.aff_marche = marche_pied.afficher_tableau
-        tableau.afficher_tableau = lambda *args, **kwargs: None
-        marche_pied.afficher_tableau = lambda *args, **kwargs: None
+    # On coupe les affichages des modules pendant le chrono pour pas fausser le temps CPU
+    old_print = builtins.print
+    old_aff1 = tableau.afficher_tableau
+    old_aff2 = marche_pied.afficher_tableau
 
-    def __exit__(self, *erreur):
-        builtins.print = self.print_orig
-        tableau.afficher_tableau = self.aff_tableau
-        marche_pied.afficher_tableau = self.aff_marche
+    builtins.print = lambda *a, **kw: None
+    tableau.afficher_tableau = lambda *a, **kw: None
+    marche_pied.afficher_tableau = lambda *a, **kw: None
 
+    try:
+        t0 = time.process_time()
+        init_no = proposition_initiale.North_Ouest(pb)
+        theta_no = time.process_time() - t0
 
-def mesurer_un_probleme(n):
-    pb = generer_probleme_aleatoire(n)
+        t0 = time.process_time()
+        init_bh = proposition_initiale.Balas_Hammer(pb)
+        theta_bh = time.process_time() - t0
 
-    with SansAffichage():
-        # 1. Temps Nord-Ouest : theta_NO(n)
-        debut = time.process_time()
-        prop_no = proposition_initiale.North_Ouest(pb)
-        theta_no = time.process_time() - debut
+        t0 = time.process_time()
+        marche_pied.marche_pied(init_no)
+        t_no = time.process_time() - t0
 
-        # 2. Temps Balas-Hammer : theta_BH(n)
-        debut = time.process_time()
-        prop_bh = proposition_initiale.Balas_Hammer(pb)
-        theta_bh = time.process_time() - debut
-
-        # 3. Temps marche-pied après Nord-Ouest : t_NO(n)
-        debut = time.process_time()
-        marche_pied.marche_pied(prop_no)
-        t_no = time.process_time() - debut
-
-        # 4. Temps marche-pied après Balas-Hammer : t_BH(n)
-        debut = time.process_time()
-        marche_pied.marche_pied(prop_bh)
-        t_bh = time.process_time() - debut
+        t0 = time.process_time()
+        marche_pied.marche_pied(init_bh)
+        t_bh = time.process_time() - t0
+    finally:
+        builtins.print = old_print
+        tableau.afficher_tableau = old_aff1
+        marche_pied.afficher_tableau = old_aff2
 
     return theta_no, theta_bh, t_no, t_bh
 
 
-def campagne(valeurs_n, nb_mesures=100):
-    global DERNIERS_RESULTATS
-    valeurs_n = sorted(set(valeurs_n))
+def campagne(tailles, nb_essais=100):
+    mesures = {}
+    if os.path.exists(JSON_PATH):
+        with open(JSON_PATH, "r", encoding="utf-8") as f:
+            mesures = json.load(f).get("mesures", {})
 
-    # Charge les mesures déjà sauvegardées s'il y en a
-    if os.path.exists(FICHIER_RESULTATS):
-        with open(FICHIER_RESULTATS, "r", encoding="utf-8") as f:
-            ancien = json.load(f)
-        mesures = ancien.get("mesures", {})
-    else:
-        mesures = {}
-
-    print("Lancement des mesures (" + str(nb_mesures) + " essais par taille n)...")
-    for n in valeurs_n:
-        if str(n) in mesures and len(mesures[str(n)]["theta_NO"]) == nb_mesures:
-            print("  Taille n = " + str(n) + " : déjà calculée (ignorée)")
+    for n in sorted(set(tailles)):
+        k = str(n)
+        if k in mesures and len(mesures[k]["theta_NO"]) == nb_essais:
+            print(f"n={n} déjà fait, on passe.")
             continue
 
-        print("  Taille n = " + str(n) + " :", end="", flush=True)
-        debut_n = time.process_time()
+        print(f"Calcul pour n={n} :", end="", flush=True)
+        t_debut = time.process_time()
 
-        liste_theta_no = []
-        liste_theta_bh = []
-        liste_t_no = []
-        liste_t_bh = []
-        liste_tot_no = []
-        liste_tot_bh = []
+        d = {"theta_NO": [], "theta_BH": [], "t_NO": [], "t_BH": [], "tot_NO": [], "tot_BH": []}
+        for i in range(nb_essais):
+            th_no, th_bh, t_no, t_bh = bench_un_tirage(n)
+            d["theta_NO"].append(th_no)
+            d["theta_BH"].append(th_bh)
+            d["t_NO"].append(t_no)
+            d["t_BH"].append(t_bh)
+            d["tot_NO"].append(th_no + t_no)
+            d["tot_BH"].append(th_bh + t_bh)
 
-        for essai in range(nb_mesures):
-            theta_no, theta_bh, t_no, t_bh = mesurer_un_probleme(n)
-            liste_theta_no.append(theta_no)
-            liste_theta_bh.append(theta_bh)
-            liste_t_no.append(t_no)
-            liste_t_bh.append(t_bh)
-            liste_tot_no.append(theta_no + t_no)
-            liste_tot_bh.append(theta_bh + t_bh)
+            if (i + 1) % 20 == 0:
+                print(f" {i+1}/{nb_essais}", end="", flush=True)
 
-            if (essai + 1) % 20 == 0:
-                print(" " + str(essai + 1) + "/" + str(nb_mesures), end="", flush=True)
+        # Sauvegarde après chaque taille pour éviter de tout perdre si c'est trop long
+        mesures[k] = d
+        payload = {"valeurs_n": sorted(int(x) for x in mesures.keys()), "mesures": mesures}
+        with open(JSON_PATH, "w", encoding="utf-8") as f:
+            json.dump(payload, f, indent=2)
 
-        mesures[str(n)] = {
-            "theta_NO": liste_theta_no,
-            "theta_BH": liste_theta_bh,
-            "t_NO": liste_t_no,
-            "t_BH": liste_t_bh,
-            "tot_NO": liste_tot_no,
-            "tot_BH": liste_tot_bh,
-        }
-
-        # Sauvegarde immédiate après chaque taille n
-        toutes_les_tailles = sorted(int(k) for k in mesures.keys())
-        DERNIERS_RESULTATS = {"valeurs_n": toutes_les_tailles, "mesures": mesures}
-        with open(FICHIER_RESULTATS, "w", encoding="utf-8") as f:
-            json.dump(DERNIERS_RESULTATS, f, indent=2)
-
-        duree = round(time.process_time() - debut_n, 2)
-        print(" -> sauvegardé (" + str(duree) + " s)")
-
-    toutes_les_tailles = sorted(int(k) for k in mesures.keys())
-    DERNIERS_RESULTATS = {"valeurs_n": toutes_les_tailles, "mesures": mesures}
-    return DERNIERS_RESULTATS
+        print(f" -> OK ({round(time.process_time() - t_debut, 2)}s)")
 
 
-def analyser(resultats=None):
-    if resultats is None:
-        if DERNIERS_RESULTATS is not None:
-            resultats = DERNIERS_RESULTATS
-        elif os.path.exists(FICHIER_RESULTATS):
-            with open(FICHIER_RESULTATS, "r", encoding="utf-8") as f:
-                resultats = json.load(f)
-        else:
-            print("Aucun résultat trouvé. Lancez d'abord campagne().")
-            return
+def analyser():
+    if not os.path.exists(JSON_PATH):
+        print("Pas de fichier JSON trouvé.")
+        return
 
-    os.makedirs(DOSSIER_GRAPHIQUES, exist_ok=True)
-    valeurs_n = resultats["valeurs_n"]
-    mesures = resultats["mesures"]
+    with open(JSON_PATH, "r", encoding="utf-8") as f:
+        data = json.load(f)
 
-    series = [
+    os.makedirs(OUT_DIR, exist_ok=True)
+    valeurs_n = data["valeurs_n"]
+    mesures = data["mesures"]
+
+    infos = [
         ("theta_NO", "theta_NO(n) - Nord-Ouest"),
         ("theta_BH", "theta_BH(n) - Balas-Hammer"),
         ("t_NO", "t_NO(n) - Marche-pied (NO)"),
@@ -173,63 +140,53 @@ def analyser(resultats=None):
         ("tot_BH", "(theta_BH + t_BH)(n) - Total BH"),
     ]
 
-    # Calcul des valeurs maximales (enveloppe supérieure) pour chaque série et chaque n
     pires_cas = {}
-    print("\n========== Valeurs maximales (pire des cas) ==========")
-    for cle, titre in series:
-        liste_max = []
+    print("\n--- Pire des cas (max sur 100 essais) ---")
+    for cle, nom in infos:
+        vals_max = []
         for n in valeurs_n:
-            temps_n = mesures[str(n)][cle]
-            liste_max.append(max(temps_n))
-        pires_cas[cle] = liste_max
-        print(titre + " : " + str([round(v, 5) for v in liste_max]))
+            vals_max.append(max(mesures[str(n)][cle]))
+        pires_cas[cle] = vals_max
+        print(nom, ":", [round(x, 5) for x in vals_max])
 
-    # 1. Nuages de points (section 3.3.3)
-    fig1, axes1 = plt.subplots(2, 3, figsize=(15, 8))
+    # Figure 1 : nuages de points
+    fig1, ax1 = plt.subplots(2, 3, figsize=(15, 8))
     fig1.suptitle("Nuages de points des temps CPU (100 essais par n)")
-    for idx in range(len(series)):
-        cle, titre = series[idx]
-        ax = axes1[idx // 3][idx % 3]
-
-        xs = []
-        ys = []
+    for idx, (cle, nom) in enumerate(infos):
+        sub = ax1[idx // 3][idx % 3]
+        x_pts, y_pts = [], []
         for n in valeurs_n:
-            for temps in mesures[str(n)][cle]:
-                xs.append(n)
-                ys.append(temps)
-
-        ax.scatter(xs, ys, alpha=0.45, s=14)
-        ax.set_title(titre)
-        ax.set_xlabel("Taille n")
-        ax.set_ylabel("Temps CPU (s)")
-        ax.grid(True, linestyle="--", alpha=0.4)
+            for val in mesures[str(n)][cle]:
+                x_pts.append(n)
+                y_pts.append(val)
+        sub.scatter(x_pts, y_pts, alpha=0.45, s=14)
+        sub.set_title(nom)
+        sub.set_xlabel("Taille n")
+        sub.set_ylabel("Temps CPU (s)")
+        sub.grid(True, linestyle="--", alpha=0.4)
 
     fig1.tight_layout()
-    fig1.savefig(os.path.join(DOSSIER_GRAPHIQUES, "1_nuages_de_points.png"), dpi=200)
+    fig1.savefig(os.path.join(OUT_DIR, "1_nuages_de_points.png"), dpi=200)
 
-    # 2. Courbes du pire des cas (section 3.3.4)
-    fig2, axes2 = plt.subplots(2, 3, figsize=(15, 8))
+    # Figure 2 : enveloppe supérieure (pire des cas)
+    fig2, ax2 = plt.subplots(2, 3, figsize=(15, 8))
     fig2.suptitle("Complexité dans le pire des cas (maximum des 100 essais)")
-    for idx in range(len(series)):
-        cle, titre = series[idx]
-        ax = axes2[idx // 3][idx % 3]
-
-        ax.plot(valeurs_n, pires_cas[cle], marker="o", linewidth=2, color="red")
-        ax.set_title(titre)
-        ax.set_xlabel("Taille n")
-        ax.set_ylabel("Temps max (s)")
-        ax.grid(True, linestyle="--", alpha=0.4)
+    for idx, (cle, nom) in enumerate(infos):
+        sub = ax2[idx // 3][idx % 3]
+        sub.plot(valeurs_n, pires_cas[cle], marker="o", linewidth=2, color="red")
+        sub.set_title(nom)
+        sub.set_xlabel("Taille n")
+        sub.set_ylabel("Temps max (s)")
+        sub.grid(True, linestyle="--", alpha=0.4)
 
     fig2.tight_layout()
-    fig2.savefig(os.path.join(DOSSIER_GRAPHIQUES, "2_pires_cas.png"), dpi=200)
+    fig2.savefig(os.path.join(OUT_DIR, "2_pires_cas.png"), dpi=200)
 
-    # 3. Ratio (t_NO + theta_NO) / (t_BH + theta_BH) (section 3.3.5)
+    # Figure 3 : rapport total NO / total BH
     ratios = []
     for i in range(len(valeurs_n)):
-        tot_no = pires_cas["tot_NO"][i]
-        tot_bh = pires_cas["tot_BH"][i]
-        if tot_bh > 0:
-            ratios.append(tot_no / tot_bh)
+        if pires_cas["tot_BH"][i] > 0:
+            ratios.append(pires_cas["tot_NO"][i] / pires_cas["tot_BH"][i])
         else:
             ratios.append(0.0)
 
@@ -242,14 +199,11 @@ def analyser(resultats=None):
     ax3.grid(True, linestyle="--", alpha=0.4)
 
     fig3.tight_layout()
-    fig3.savefig(os.path.join(DOSSIER_GRAPHIQUES, "3_comparaison_ratio.png"), dpi=200)
-
-    print("\nGraphiques sauvegardés dans le dossier '" + DOSSIER_GRAPHIQUES + "/'.")
+    fig3.savefig(os.path.join(OUT_DIR, "3_comparaison_ratio.png"), dpi=200)
     plt.show()
 
 
 if __name__ == "__main__":
-    # Décommenter campagnes() pour générer le JSON
-    if not os.path.exists(FICHIER_RESULTATS):
-        campagne([10, 25, 40, 60, 80, 100, 150], nb_mesures=100)
+    if not os.path.exists(JSON_PATH):
+        campagne([10, 25, 40, 60, 80, 100, 150], nb_essais=100)
     analyser()
