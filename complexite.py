@@ -14,7 +14,8 @@ OUT_DIR = "graphiques"
 
 
 def gen_pb_equilibre(n):
-    # On génère d'abord une matrice temp n x n pour garantir sum(Pi) == sum(Cj)
+    # On passe par une matrice intermédiaire temp (n x n) pour obtenir
+    # des provisions Pi et commandes Cj strictement équilibrées
     temp = []
     for _ in range(n):
         ligne = []
@@ -38,7 +39,7 @@ def gen_pb_equilibre(n):
             tot_col += temp[i][j]
         dict_tableau["commandes"][f"C{j+1}"] = tot_col
 
-    # Coûts unitaires aléatoires entre 1 et 100
+    # Tirage des coûts unitaires aléatoires entre 1 et 100 (quantité initiale à 0)
     for i in range(n):
         for j in range(n):
             dict_tableau["cases"][(f"P{i+1}", f"C{j+1}")] = [random.randint(1, 100), 0]
@@ -49,7 +50,8 @@ def gen_pb_equilibre(n):
 def bench_un_tirage(n):
     pb = gen_pb_equilibre(n)
 
-    # On coupe les affichages des modules pendant le chrono pour pas fausser le temps CPU
+    # Neutralisation des affichages console pendant le chronométrage
+    # pour éviter que les entrées/sorties faussent le temps CPU
     old_print = builtins.print
     old_aff1 = tableau.afficher_tableau
     old_aff2 = marche_pied.afficher_tableau
@@ -59,6 +61,7 @@ def bench_un_tirage(n):
     marche_pied.afficher_tableau = lambda *a, **kw: None
 
     try:
+        # 1. Construction des deux propositions initiales (theta_NO et theta_BH)
         t0 = time.process_time()
         init_no = proposition_initiale.North_Ouest(pb)
         theta_no = time.process_time() - t0
@@ -67,6 +70,7 @@ def bench_un_tirage(n):
         init_bh = proposition_initiale.Balas_Hammer(pb)
         theta_bh = time.process_time() - t0
 
+        # 2. Résolution par marche-pied avec potentiel depuis chaque proposition (t_NO et t_BH)
         t0 = time.process_time()
         marche_pied.marche_pied(init_no)
         t_no = time.process_time() - t0
@@ -75,6 +79,7 @@ def bench_un_tirage(n):
         marche_pied.marche_pied(init_bh)
         t_bh = time.process_time() - t0
     finally:
+        # Restauration systématique des fonctions d'affichage
         builtins.print = old_print
         tableau.afficher_tableau = old_aff1
         marche_pied.afficher_tableau = old_aff2
@@ -83,6 +88,7 @@ def bench_un_tirage(n):
 
 
 def campagne(tailles, nb_essais=100):
+    # Reprise automatique depuis le JSON s'il existe déjà des paliers calculés
     mesures = {}
     if os.path.exists(JSON_PATH):
         with open(JSON_PATH, "r", encoding="utf-8") as f:
@@ -91,7 +97,7 @@ def campagne(tailles, nb_essais=100):
     for n in sorted(set(tailles)):
         k = str(n)
         if k in mesures and len(mesures[k]["theta_NO"]) == nb_essais:
-            print(f"n={n} déjà fait, on passe.")
+            print(f"n={n} déjà présent dans {JSON_PATH}, ignoré.")
             continue
 
         print(f"Calcul pour n={n} :", end="", flush=True)
@@ -110,18 +116,18 @@ def campagne(tailles, nb_essais=100):
             if (i + 1) % 20 == 0:
                 print(f" {i+1}/{nb_essais}", end="", flush=True)
 
-        # Sauvegarde après chaque taille pour éviter de tout perdre si c'est trop long
+        # Sauvegarde incrémentale après chaque valeur de n (utile pour les grandes tailles)
         mesures[k] = d
         payload = {"valeurs_n": sorted(int(x) for x in mesures.keys()), "mesures": mesures}
         with open(JSON_PATH, "w", encoding="utf-8") as f:
             json.dump(payload, f, indent=2)
 
-        print(f" -> OK ({round(time.process_time() - t_debut, 2)}s)")
+        print(f" -> sauvegardé ({round(time.process_time() - t_debut, 2)}s)")
 
 
 def analyser():
     if not os.path.exists(JSON_PATH):
-        print("Pas de fichier JSON trouvé.")
+        print("Aucun fichier de résultats trouvé. Lancez d'abord campagne().")
         return
 
     with open(JSON_PATH, "r", encoding="utf-8") as f:
@@ -140,6 +146,7 @@ def analyser():
         ("tot_BH", "(theta_BH + t_BH)(n) - Total BH"),
     ]
 
+    # Extraction de l'enveloppe supérieure (pire des cas sur les 100 tirages)
     pires_cas = {}
     print("\n--- Pire des cas (max sur 100 essais) ---")
     for cle, nom in infos:
@@ -149,7 +156,7 @@ def analyser():
         pires_cas[cle] = vals_max
         print(nom, ":", [round(x, 5) for x in vals_max])
 
-    # Figure 1 : nuages de points
+    # 1. Nuages de points de l'ensemble des tirages
     fig1, ax1 = plt.subplots(2, 3, figsize=(15, 8))
     fig1.suptitle("Nuages de points des temps CPU (100 essais par n)")
     for idx, (cle, nom) in enumerate(infos):
@@ -168,7 +175,7 @@ def analyser():
     fig1.tight_layout()
     fig1.savefig(os.path.join(OUT_DIR, "1_nuages_de_points.png"), dpi=200)
 
-    # Figure 2 : enveloppe supérieure (pire des cas)
+    # 2. Courbes d'évolution dans le pire des cas
     fig2, ax2 = plt.subplots(2, 3, figsize=(15, 8))
     fig2.suptitle("Complexité dans le pire des cas (maximum des 100 essais)")
     for idx, (cle, nom) in enumerate(infos):
@@ -182,7 +189,7 @@ def analyser():
     fig2.tight_layout()
     fig2.savefig(os.path.join(OUT_DIR, "2_pires_cas.png"), dpi=200)
 
-    # Figure 3 : rapport total NO / total BH
+    # 3. Rapport des temps totaux (Nord-Ouest + marche-pied) / (Balas-Hammer + marche-pied)
     ratios = []
     for i in range(len(valeurs_n)):
         if pires_cas["tot_BH"][i] > 0:
