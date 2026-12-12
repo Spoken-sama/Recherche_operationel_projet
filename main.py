@@ -1,6 +1,8 @@
 # Programme principal : menu de résolution des problèmes de transport.
 # Les anciens tests de ce fichier ont été déplacés dans test.py.
-from function import *
+from tableau import read_file, matrix_cout, matrix
+from proposition_initiale import North_Ouest, Balas_Hammer, Cout_tot
+from marche_pied import est_degeneree, detecter_cycle, marche_pied
 import complexite
 
 tableau = None
